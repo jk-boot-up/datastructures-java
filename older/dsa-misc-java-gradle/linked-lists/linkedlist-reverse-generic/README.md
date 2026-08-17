@@ -16,7 +16,7 @@ comfortable with Java. Nothing is skipped.
 | I want to… | Do this |
 | --- | --- |
 | Check I am ready | read [`PREREQUISITES.md`](PREREQUISITES.md) |
-| Watch the 12-minute explainer | [`docs/linkedlist-reverse-explained.mp4`](docs/linkedlist-reverse-explained.mp4) |
+| Watch the 12-minute explainer | [`demo-videos/linkedlist-reverse-explained.mp4`](demo-videos/linkedlist-reverse-explained.mp4) |
 | See it run | `./gradlew run` |
 | Run the tests | `./gradlew test` |
 | Watch the animation | open [`docs/animation.html`](docs/animation.html) in a browser |
@@ -53,7 +53,8 @@ linkedlist-reverse-generic/
 ├── PREREQUISITES.md          ← read this FIRST if you are new to Java
 ├── README.md                 ← this document
 ├── docs/
-│   ├── animation.html                    ← interactive, step-by-step animation
+│   └── animation.html                    ← interactive, step-by-step animation
+├── demo-videos/              (git-ignored — large media)
 │   ├── linkedlist-reverse-explained.mp4  ← narrated 12-minute walkthrough
 │   ├── linkedlist-reverse-explained.srt  ← subtitles for the video
 │   └── linkedlist-reverse-explained.txt  ← video description + chapter times
@@ -345,11 +346,11 @@ type. That is generics.
 
 ### 4.7 Prefer to be talked through it? Watch the video
 
-[`docs/linkedlist-reverse-explained.mp4`](docs/linkedlist-reverse-explained.mp4)
+[`demo-videos/linkedlist-reverse-explained.mp4`](demo-videos/linkedlist-reverse-explained.mp4)
 is a narrated, 11-minute walkthrough of everything on this page and in the
 animation. Subtitles are in
-[`linkedlist-reverse-explained.srt`](docs/linkedlist-reverse-explained.srt), and
-[`linkedlist-reverse-explained.txt`](docs/linkedlist-reverse-explained.txt) holds
+[`linkedlist-reverse-explained.srt`](demo-videos/linkedlist-reverse-explained.srt), and
+[`linkedlist-reverse-explained.txt`](demo-videos/linkedlist-reverse-explained.txt) holds
 a ready-made description with chapter timestamps if you want to upload it.
 
 | Chapter | Starts | Covers |
