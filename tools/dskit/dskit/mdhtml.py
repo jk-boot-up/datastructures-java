@@ -2,8 +2,10 @@
 
 Covers what the course's Markdown uses: headings, paragraphs, lists (one
 level, ordered or not), tables, fenced code, block quotes, rules, images and
-inline code, bold, italics and links. Links to a .md file that has an .html
-twin are rewritten to the twin, so the HTML pages link to each other.
+inline code, bold, italics and links. Every .md has an .html twin, so links to
+a .md file are rewritten to the twin and the HTML pages link to each other.
+Every page offers Light, Dim and Dark themes: it follows the system setting
+until the reader picks one, and the choice is remembered.
 """
 
 import base64
@@ -13,10 +15,12 @@ import re
 from pathlib import Path
 
 CSS = """
-:root{color-scheme:light dark;--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--card:#fff;--line:#d5dbe5;
+:root,[data-theme=light]{color-scheme:light;--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--card:#fff;--line:#d5dbe5;
 --accent:#6d28d9;--code:#f1f5f9;--link:#1d4ed8}
-@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#e2e8f0;--muted:#94a3b8;--card:#1e293b;
---line:#334155;--accent:#a78bfa;--code:#020617;--link:#93c5fd}}
+[data-theme=dim]{color-scheme:dark;--bg:#1f2430;--fg:#d8dee9;--muted:#a3acbf;--card:#2a3140;--line:#3d4659;
+--accent:#b4a4f5;--code:#262c39;--link:#8cb4ff}
+[data-theme=dark]{color-scheme:dark;--bg:#0f172a;--fg:#e2e8f0;--muted:#94a3b8;--card:#1e293b;--line:#334155;
+--accent:#a78bfa;--code:#020617;--link:#93c5fd}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 overflow-wrap:anywhere}
@@ -40,7 +44,29 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 footer{max-width:920px;margin:0 auto;padding:0 16px 28px;color:var(--muted);font-size:.85rem}
 details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6em 1em;margin:1em 0}
 summary{cursor:pointer;font-weight:700}
+.themes{position:fixed;top:10px;right:10px;display:flex;gap:2px;padding:3px;border:1px solid var(--line);
+border-radius:999px;background:var(--card);font-size:.8rem;z-index:10}
+.themes button{border:0;background:none;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer;font:inherit}
+.themes button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+@media print{.themes{display:none}}
 """
+
+#: Runs before the page paints: the reader's saved theme, or the system's light or dark setting.
+THEME_HEAD = """<script>(function(){var t=null;try{t=localStorage.getItem("md-theme")}catch(e){}
+if(t!=="light"&&t!=="dim"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
+document.documentElement.setAttribute("data-theme",t)})();</script>"""
+
+#: The Light / Dim / Dark switcher; the choice is remembered for every page of the course.
+THEME_BAR = """<div class="themes" role="group" aria-label="Theme">
+<button type="button" data-t="light">Light</button><button type="button" data-t="dim">Dim</button><button type="button" data-t="dark">Dark</button>
+</div>
+<script>(function(){var bs=document.querySelectorAll(".themes button");
+function show(t){document.documentElement.setAttribute("data-theme",t);
+bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===t?"true":"false")})}
+show(document.documentElement.getAttribute("data-theme"));
+bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
+try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>"""
+
 
 
 def _inline(text, base):
@@ -63,9 +89,7 @@ def _href(url, base):
     if re.match(r"^[a-z]+:", url) or url.startswith("#"):
         return url
     path, _, frag = url.partition("#")
-    if path.endswith(".md") and (base / path).with_suffix(".html").exists():
-        path = path[:-3] + ".html"
-    elif path.endswith(".md") and path.endswith("README.md"):
+    if path.endswith(".md"):                # every .md has an .html twin
         path = path[:-3] + ".html"
     return path + ("#" + frag if frag else "")
 
@@ -168,13 +192,31 @@ def page(md_path, out_path=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title>
 <style>%s</style>
+%s
 </head>
 <body>
+%s
 <main>
 %s
 </main>
 <footer>Generated from <code>%s</code>; edit the Markdown, not this file.</footer>
 </body>
 </html>
-""" % (html.escape(title), CSS, body, html.escape(md_path.name)))
+""" % (html.escape(title), CSS, THEME_HEAD, THEME_BAR, body, html.escape(md_path.name)))
     return out
+
+
+#: Folders whose Markdown is not converted: build output and tool caches.
+SKIP = {"build", ".gradle", "node_modules", ".git", "__pycache__", "venv", ".venv"}
+
+
+def all_pages(root):
+    """Converts every .md under root to its themed .html twin; returns how many."""
+    root = Path(root)
+    n = 0
+    for md in sorted(root.rglob("*.md")):
+        if SKIP.intersection(md.relative_to(root).parts):
+            continue
+        page(md)
+        n += 1
+    return n
