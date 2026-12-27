@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="dynamic-array-v2">Dynamic Array (Recursive)</h1>
+<h1 id="dynamic-array-recursive">Dynamic Array (Recursive)</h1>
 <p><strong>The recursive dynamic array doubles when full and halves when a quarter full, like any dynamic array, but copies, shifts, traverses and searches recursively: the time is unchanged, and the extra space is one call-stack frame per element, so a large resize can overflow the stack.</strong></p>
 <p><img alt="A recursive resize from 4 to 8: copy(0) waits for copy(1) ... down to the base case copy(4)" src="docs/images/structure.png"></p>
 <p><em>A recursive resize from 4 to 8: copy(0) waits for copy(1) ... down to the base case copy(4)</em></p>

@@ -1,6 +1,8 @@
 package com.jk.explore.stack;
 
-/** Counts the steps a stack takes: one per push, pop or peek, each of which touches one slot. */
+/**
+ * Counts what a stack operation costs, so the demo prints real numbers instead of claims.
+ */
 public final class StepCounter {
 
     private long steps;
@@ -9,6 +11,7 @@ public final class StepCounter {
         steps++;
     }
 
+    /** Array places touched: one per push, pop or peek; one per element for a display or a search. */
     public long steps() {
         return steps;
     }

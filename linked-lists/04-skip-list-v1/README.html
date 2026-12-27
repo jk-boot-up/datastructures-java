@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="skip-list-v1">Skip List</h1>
+<h1 id="skip-list">Skip List</h1>
 <p><strong>A skip list adds express levels on top of a sorted linked list, chosen by tossing coins, so a search rides the express as far as it can and then changes down: about log2(n) hops instead of n, on average.</strong></p>
 <p><img alt="level 1 calls at every station; each level above skips more of them" src="docs/images/structure.png"></p>
 <p><em>level 1 calls at every station; each level above skips more of them</em></p>

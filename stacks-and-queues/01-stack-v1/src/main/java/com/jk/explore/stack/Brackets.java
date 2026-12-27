@@ -1,28 +1,27 @@
 package com.jk.explore.stack;
 
 /**
- * Checks that brackets are balanced, using a stack: every opening bracket is pushed, and every
- * closing bracket must match the one on top, which is popped. The last one opened must be the first
- * one closed: exactly last in, first out.
+ * Checks that brackets are balanced, with a stack: push every opening bracket; every closing
+ * bracket must match the one on top, which is popped. The last one opened is the first one closed.
  */
 public final class Brackets {
 
     private Brackets() {
     }
 
-    /** True if every bracket in {@code text} is closed, by the right kind, in the right order. */
+    /** True if every bracket in {@code text} is closed by the right kind, in the right order. O(n). */
     public static boolean balanced(String text) {
-        ArrayStack<Character> open = new ArrayStack<>(text.length() + 1);
+        Stack open = new Stack(text.length() + 1);
         for (int i = 0; i < text.length(); i++) {
             char ch = text.charAt(i);
             if (ch == '(' || ch == '[' || ch == '{') {
-                open.push(ch);
+                open.push(String.valueOf(ch));
             } else if (ch == ')' || ch == ']' || ch == '}') {
                 if (open.isEmpty()) {
                     return false;                   // a closing bracket with nothing open
                 }
-                char top = open.pop();
-                if (!pair(top, ch)) {
+                char opened = open.pop().charAt(0);
+                if (!pair(opened, ch)) {
                     return false;                   // closed by the wrong kind
                 }
             }

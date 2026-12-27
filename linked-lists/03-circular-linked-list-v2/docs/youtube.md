@@ -39,7 +39,7 @@ CHAPTERS
 04:54 Thanks for Watching
 
 SOURCE CODE, WRITTEN NOTES AND AN INTERACTIVE ANIMATION
-https://github.com/jk-boot-up/datastructures/tree/main/gradle-java/linked-lists/03-circular-linked-list-v2
+https://github.com/jk-boot-up/datastructures/tree/main/dsa-gradle-java/linked-lists/03-circular-linked-list-v2
 
 WHAT YOU NEED FIRST
 Java basics: variables, loops, classes and methods. No data-structures knowledge is assumed; START-HERE.md in the repository explains memory, references and counting steps.

@@ -16,7 +16,7 @@ from . import catalogue, diagrams, structure
 JAVA = "25"
 JUNIT = "6.1.3"
 VOICE = "Piper `en_US-amy-medium`, speed 0.8, longer pauses (the `amy-slow` voice)"
-ROOT = Path(__file__).resolve().parents[3]          # gradle-java/
+ROOT = Path(__file__).resolve().parents[3]          # dsa-gradle-java/
 
 
 def load(pdir):

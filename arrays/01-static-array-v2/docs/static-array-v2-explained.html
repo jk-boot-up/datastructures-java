@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="static-array-v2-explained">Static Array (Recursive), Explained</h1>
+<h1 id="static-array-recursive-explained">Static Array (Recursive), Explained</h1>
 <h2 id="in-one-sentence">In one sentence</h2>
 <p>A recursive array operation handles one element, or one half, and calls itself for the rest until a base case; it does the same work as the loop but keeps one stack frame per waiting call, so its extra space is the recursion depth: O(n) for linear passes and O(log n) for binary search.</p>
 <h2 id="the-picture">The picture</h2>

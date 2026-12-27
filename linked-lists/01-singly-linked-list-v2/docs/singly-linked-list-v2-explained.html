@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="singly-linked-list-v2-explained">Singly Linked List (Recursive), Explained</h1>
+<h1 id="singly-linked-list-recursive-explained">Singly Linked List (Recursive), Explained</h1>
 <h2 id="in-one-sentence">In one sentence</h2>
 <p>A recursive singly linked list treats a list as empty or a node followed by a smaller list, so each operation handles one node and calls itself on node.next, returning the new first node when it changes the list; the time is unchanged and the stack grows by one frame per node.</p>
 <h2 id="the-picture">The picture</h2>

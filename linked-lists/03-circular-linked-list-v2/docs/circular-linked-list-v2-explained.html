@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="circular-linked-list-v2-explained">Circular Linked List (Recursive), Explained</h1>
+<h1 id="circular-linked-list-recursive-explained">Circular Linked List (Recursive), Explained</h1>
 <h2 id="in-one-sentence">In one sentence</h2>
 <p>A recursive circular linked list stops each recursion at last, the end of one lap, because a circle has no null; it works at both ends without recursion and finds the counting-out winner by the formula J(n) = (J(n - 1) + k) mod n.</p>
 <h2 id="the-picture">The picture</h2>

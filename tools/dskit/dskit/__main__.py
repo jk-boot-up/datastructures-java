@@ -7,7 +7,7 @@
     dskit.sh build <slug>         docs, then ./gradlew test run, thumbnail, HTML twins, video +
                                   audio + animation narration, YouTube doc, spec, and the index
     dskit.sh index                regenerate index.md / index.html
-    dskit.sh next                 the next catalogue entry with no project yet
+    dskit.sh next                 the next catalogue entry whose video is not built yet
     dskit.sh html                 PLAN, START-HERE and index as HTML
     dskit.sh html-all [path]      every .md under the course (or under path) as themed HTML
 
@@ -174,9 +174,9 @@ def build(slug, media=True):
 
 def next_entry():
     for c, s, t, ex in catalogue.all_entries():
-        if not (ROOT / c / catalogue.folder(c, s)).exists():
+        if not (ROOT / c / catalogue.folder(c, s) / "docs" / "youtube.md").exists():
             return "%s/%s  (%s: %s)" % (c, s, t, ex)
-    return "all %d scaffolded" % len(catalogue.all_entries())
+    return "all %d built" % len(catalogue.all_entries())
 
 
 def main(argv):

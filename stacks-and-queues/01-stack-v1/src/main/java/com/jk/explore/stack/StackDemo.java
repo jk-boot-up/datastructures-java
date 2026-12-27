@@ -1,13 +1,10 @@
 package com.jk.explore.stack;
 
 /**
- * Tells the story of the stack in five acts, printing the real step counts.
- *
- * <p>The worked examples are a text editor's undo and a web browser's back button.
+ * Follows one document in a text editor: typing, undoing, redoing, and checking its brackets.
+ * Each thing the editor needs leads to the next stack operation, and the step counts are measured.
  */
 public final class StackDemo {
-
-    static final String[] EDITS = {"type H", "type i", "bold", "type !"};
 
     private StackDemo() {
     }
@@ -16,75 +13,96 @@ public final class StackDemo {
         System.out.print(run());
     }
 
+    static final String[] EDITS = {"type (", "type a", "bold", "type ]"};
+
     /** Every line the demo prints, in order, each ending in a newline, so the tests can check them. */
     public static String run() {
         Lines out = new Lines();
 
-        out.add("ONE. Undo from the wrong end.");
-        String[] history = {EDITS[0], EDITS[1], EDITS[2], EDITS[3]};
-        out.add("  edits, oldest first: " + String.join(", ", history));
-        out.add("  undo takes the first edit ever made: \"" + history[0] + "\", not the last");
-        out.add("  undo must take back the most recent edit first");
+        out.heading("An editor that undoes the wrong thing");
+        out.add("  edits so far: " + EDITS[0] + ", " + EDITS[1] + ", " + EDITS[2] + ", " + EDITS[3]);
+        out.add("  taking the oldest edit first would undo \"" + EDITS[0] + "\"");
+        out.add("  undo has to take back the newest edit first: \"" + EDITS[3] + "\"");
 
-        out.add("");
-        out.add("TWO. A pile with one open end.");
-        ArrayStack<String> undo = new ArrayStack<>(5);
-        for (String e : EDITS) {
-            undo.push(e);
+        out.heading("Keeping the edits on a stack");
+        Stack undo = new Stack(5);
+        out.add("  an empty stack: top = " + undo.top() + ", capacity " + undo.capacity());
+        for (int i = 0; i < EDITS.length; i++) {
+            undo.push(EDITS[i]);
         }
-        out.add("  push 4 edits: " + undo);
-        out.add("  " + undo.size() + " of " + undo.capacity() + " slots used; the top is slot " + (undo.size() - 1));
+        out.add("  after 4 pushes: " + undo);
+        out.add("  top = " + undo.top() + ": the index of the newest edit; 1 step for each push");
 
-        out.add("");
-        out.add("THREE. Undo, peek, and Back.");
+        out.heading("Undo, and undo again");
+        Stack redo = new Stack(5);
         undo.steps().reset();
-        String first = undo.pop();
-        String second = undo.pop();
-        out.add("  undo twice: \"" + first + "\", then \"" + second + "\"; " + undo.steps().steps() + " steps");
+        String taken = undo.pop();
+        redo.push(taken);
+        out.add("  pop() = " + taken + ": " + undo.steps().steps() + " step, top is now " + undo.top());
+        redo.push(undo.pop());
         undo.steps().reset();
-        out.add("  peek: \"" + undo.peek() + "\" is next to undo, " + undo.steps().steps() + " step, nothing removed");
-        ArrayStack<String> back = new ArrayStack<>(10);
-        back.push("home");
-        back.push("news");
-        back.push("sport");
-        String leaving = back.pop();
-        out.add("  browser: home, news, sport; Back leaves \"" + leaving + "\" and shows \"" + back.peek() + "\"");
-        ArrayStack<Integer> big = new ArrayStack<>(1_000_000);
-        for (int i = 0; i < 1_000_000; i++) {
-            big.push(i);
+        out.add("  peek() = " + undo.peek() + ": " + undo.steps().steps() + " step, and nothing is removed");
+        out.add("  undo stack: " + undo);
+
+        out.heading("Changing your mind: redo");
+        out.add("  each undone edit was pushed on a second stack: " + redo);
+        undo.push(redo.pop());
+        out.add("  redo pops it there and pushes it back here: " + undo);
+
+        out.heading("Nothing left to undo, and no room for more");
+        while (!undo.isEmpty()) {
+            undo.pop();
         }
-        big.steps().reset();
-        big.pop();
-        out.add("  a stack of 1,000,000: one pop is " + big.steps().steps() + " step");
-
-        out.add("");
-        out.add("FOUR. Empty and full.");
-        undo.pop();
-        undo.pop();
         try {
             undo.pop();
-            out.add("  undo on nothing works");
+            throw new AssertionError("an empty stack gave an element");
         } catch (IllegalStateException e) {
-            out.add("  undo with nothing left: " + e.getMessage());
+            out.add("  pop() on an empty stack: " + e.getMessage());
         }
-        ArrayStack<String> small = new ArrayStack<>(5);
-        for (int i = 1; i <= 5; i++) {
-            small.push("edit " + i);
+        for (int i = 0; i < undo.capacity(); i++) {
+            undo.push("type x");
         }
         try {
-            small.push("edit 6");
-            out.add("  a sixth edit fits");
+            undo.push("type y");
+            throw new AssertionError("a full stack took an element");
         } catch (IllegalStateException e) {
-            out.add("  a sixth edit: " + e.getMessage());
+            out.add("  push() on a full stack: " + e.getMessage());
         }
 
-        out.add("");
-        out.add("FIVE. Brackets, and the bill.");
-        out.add("  \"({[]})\" balanced: " + Brackets.balanced("({[]})"));
-        out.add("  \"([)]\" balanced: " + Brackets.balanced("([)]"));
-        out.add("  \"((\" balanced: " + Brackets.balanced("(("));
-        out.add("  the bill: only the top can be reached, and a fixed array can fill up");
-        out.add("  already in Java: java.util.ArrayDeque (push, pop, peek); the old java.util.Stack is best avoided");
+        out.heading("Are the brackets in the document right?");
+        String[] texts = {"(a[1] + b)", "(a]", "((a)", "a)"};
+        for (int i = 0; i < texts.length; i++) {
+            out.add("  " + texts[i] + " balanced: " + Brackets.balanced(texts[i]));
+        }
+        out.add("  the last bracket opened must be the first one closed: a stack again");
+
+        out.heading("Good days and bad days");
+        int n = 1000;
+        long[] push = new long[n];
+        long[] pop = new long[n];
+        long[] search = new long[n];
+        Stack big = new Stack(n);
+        for (int i = 0; i < n; i++) {
+            big.steps().reset();
+            big.push("edit " + i);
+            push[i] = big.steps().steps();
+        }
+        for (int i = 0; i < n; i++) {
+            big.steps().reset();
+            big.search("edit " + i);
+            search[i] = big.steps().steps();
+        }
+        for (int i = 0; i < n; i++) {
+            big.steps().reset();
+            big.pop();
+            pop[i] = big.steps().steps();
+        }
+        out.add("  with up to 1,000 edits on the stack");
+        out.add("  push: " + Costs.bestAverageWorst(push) + " step");
+        out.add("  pop: " + Costs.bestAverageWorst(pop) + " step");
+        out.add("  search: " + Costs.bestAverageWorst(search) + " steps; a stack is not made for searching");
+        out.add("  space: one array of the capacity, O(n), whether the stack is full or empty");
+        out.add("  already in Java: java.util.ArrayDeque, with push, pop and peek");
         return out.text();
     }
 }

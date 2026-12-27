@@ -4,7 +4,7 @@
     narrate    scenes.py narration -> build/tts/<key>.wav + .json (cached)
     video      slides + narration -> the .mp4, .m4a and poster.png
     subtitles  phrase timings -> the .srt
-    docs       narration.md, YouTube doc and spec, via gradle-java/docs
+    docs       narration.md, YouTube doc and spec, via dsa-gradle-java/docs
 
 Stages report one line each, and full tool output goes to build/videokit.log,
 so a whole rebuild costs a handful of lines to read.

@@ -4,13 +4,13 @@ Every classic data structure as its own Java 25 / Gradle project, built from scr
 
 ## Progress
 
-**19 of 156 done**, 0 in progress, 137 planned.
+**19 of 156 done**, 8 with code ready and no video yet, 129 planned.
 
-| Category | Done | In progress | Planned | Total |
+| Category | Done | Code ready | Planned | Total |
 | --- | ---: | ---: | ---: | ---: |
 | [Arrays](#arrays) | 8 | 0 | 0 | 8 |
 | [Linked lists](#linked-lists) | 11 | 0 | 5 | 16 |
-| [Stacks and queues](#stacks-and-queues) | 0 | 0 | 8 | 8 |
+| [Stacks and queues](#stacks-and-queues) | 0 | 8 | 0 | 8 |
 | [Hashing](#hashing) | 0 | 0 | 18 | 18 |
 | [Trees](#trees) | 0 | 0 | 49 | 49 |
 | [Heaps and priority queues](#heaps-and-priority-queues) | 0 | 0 | 24 | 24 |
@@ -18,7 +18,7 @@ Every classic data structure as its own Java 25 / Gradle project, built from scr
 | [Strings and text](#strings-and-text) | 0 | 0 | 5 | 5 |
 | [Probabilistic](#probabilistic) | 0 | 0 | 6 | 6 |
 | [Specialised](#specialised) | 0 | 0 | 8 | 8 |
-| **All** | **19** | **0** | **137** | **156** |
+| **All** | **19** | **8** | **129** | **156** |
 
 ## Arrays
 
@@ -58,14 +58,14 @@ Every classic data structure as its own Java 25 / Gradle project, built from scr
 
 | # | Data structure | Worked example | Status | Material |
 | ---: | --- | --- | --- | --- |
-| 25 | Stack v1 (Loops) | A text editor's undo, and a browser's back button | planned |  |
-| 26 | Stack v2 (Generic) | The same structure with type parameters: any type of object | planned |  |
-| 27 | Queue v1 (Loops) | Documents waiting at an office printer | planned |  |
-| 28 | Queue v2 (Generic) | The same structure with type parameters: any type of object | planned |  |
-| 29 | Circular Buffer v1 (Loops) | A dashcam that keeps only the last minute of footage | planned |  |
-| 30 | Circular Buffer v2 (Generic) | The same structure with type parameters: any type of object | planned |  |
-| 31 | Deque v1 (Loops) | A hospital waiting room where urgent cases join at the front | planned |  |
-| 32 | Deque v2 (Generic) | The same structure with type parameters: any type of object | planned |  |
+| 25 | [Stack v1 (Loops)](stacks-and-queues/01-stack-v1/src) | A text editor's undo, and a browser's back button | 🛠 code ready | [code](stacks-and-queues/01-stack-v1/src) |
+| 26 | [Stack v2 (Generic)](stacks-and-queues/01-stack-v2/src) | The same structure with type parameters: any type of object | 🛠 code ready | [code](stacks-and-queues/01-stack-v2/src) |
+| 27 | [Queue v1 (Loops)](stacks-and-queues/02-queue-v1/src) | Documents waiting at an office printer | 🛠 code ready | [code](stacks-and-queues/02-queue-v1/src) |
+| 28 | [Queue v2 (Generic)](stacks-and-queues/02-queue-v2/src) | The same structure with type parameters: any type of object | 🛠 code ready | [code](stacks-and-queues/02-queue-v2/src) |
+| 29 | [Circular Buffer v1 (Loops)](stacks-and-queues/03-circular-buffer-v1/src) | A dashcam that keeps only the last minute of footage | 🛠 code ready | [code](stacks-and-queues/03-circular-buffer-v1/src) |
+| 30 | [Circular Buffer v2 (Generic)](stacks-and-queues/03-circular-buffer-v2/src) | The same structure with type parameters: any type of object | 🛠 code ready | [code](stacks-and-queues/03-circular-buffer-v2/src) |
+| 31 | [Deque v1 (Loops)](stacks-and-queues/04-deque-v1/src) | A hospital waiting room where urgent cases join at the front | 🛠 code ready | [code](stacks-and-queues/04-deque-v1/src) |
+| 32 | [Deque v2 (Generic)](stacks-and-queues/04-deque-v2/src) | The same structure with type parameters: any type of object | 🛠 code ready | [code](stacks-and-queues/04-deque-v2/src) |
 
 ## Hashing
 

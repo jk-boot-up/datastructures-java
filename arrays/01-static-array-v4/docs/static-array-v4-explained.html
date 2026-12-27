@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="static-array-v4-explained">Static Array (Generic, Recursive), Explained</h1>
+<h1 id="static-array-generic-recursive-explained">Static Array (Generic, Recursive), Explained</h1>
 <h2 id="in-one-sentence">In one sentence</h2>
 <p>The generic recursive static array holds any comparable type, compares with equals and compareTo, and writes each operation as one element's work plus a call on the rest; the time is unchanged and the extra space is the recursion depth.</p>
 <h2 id="the-picture">The picture</h2>

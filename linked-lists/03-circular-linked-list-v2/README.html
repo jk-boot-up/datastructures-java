@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="circular-linked-list-v2">Circular Linked List (Recursive)</h1>
+<h1 id="circular-linked-list-recursive">Circular Linked List (Recursive)</h1>
 <p><strong>A recursion over a circular linked list cannot stop at null, because there is none: its base case is reaching last, the end of one lap; work at both ends needs no recursion, finding a node is recursive, and the counting-out winner has a recursive formula of its own.</strong></p>
 <p><img alt="count(Ann) waits for count(Ben) ... count(Dan) is 1: Dan is last, the lap is over" src="docs/images/structure.png"></p>
 <p><em>count(Ann) waits for count(Ben) ... count(Dan) is 1: Dan is last, the lap is over</em></p>

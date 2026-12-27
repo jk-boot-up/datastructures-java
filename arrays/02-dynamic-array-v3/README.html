@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="dynamic-array-v3">Dynamic Array (Generic)</h1>
+<h1 id="dynamic-array-generic">Dynamic Array (Generic)</h1>
 <p><strong>A generic dynamic array is the dynamic array written once with a type parameter T: it stores references on an Object[] cast to T[], doubles when full and halves when a quarter full, copies references (not objects) when it resizes, and finds elements with equals; this is how Java's ArrayList&lt;E&gt; is written.</strong></p>
 <p><img alt="GenericDynamicArray&amp;lt;Song&amp;gt;: size 5, capacity 8; each place holds a reference to a Song" src="docs/images/structure.png"></p>
 <p><em>GenericDynamicArray&lt;Song&gt;: size 5, capacity 8; each place holds a reference to a Song</em></p>

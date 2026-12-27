@@ -54,7 +54,7 @@ Chapters
 10:12 Thanks for Watching
 
 Source code, tests and the animation:
-https://github.com/jk-boot-up/datastructures/tree/main/dsa-java-gradle/linked-lists/linkedlist-find-middle
+https://github.com/jk-boot-up/datastructures/tree/main/dsa-misc-java-gradle/linked-lists/linkedlist-find-middle
 
 The animation is a single HTML file — open docs/animation.html in any browser,
 no install and no server, and step through the race yourself.

@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="static-array-v2">Static Array (Recursive)</h1>
+<h1 id="static-array-recursive">Static Array (Recursive)</h1>
 <p><strong>A recursive operation solves the problem for one element and calls itself for the rest, stopping at a base case; it does the same work as the loop, but every call still waiting uses a frame on the call stack, so its extra space is the depth of the recursion: O(n) for traversal and search, O(log n) for binary search.</strong></p>
 <p><img alt="sum(0) waits for sum(1), which waits for sum(2) ... down to the base case sum(7) = 0" src="docs/images/structure.png"></p>
 <p><em>sum(0) waits for sum(1), which waits for sum(2) ... down to the base case sum(7) = 0</em></p>

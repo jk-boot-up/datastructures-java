@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="dynamic-array-v1-explained">Dynamic Array, Explained</h1>
+<h1 id="dynamic-array-explained">Dynamic Array, Explained</h1>
 <h2 id="in-one-sentence">In one sentence</h2>
 <p>A dynamic array is an ordinary array with spare places, which it swaps for one twice as big and copies across whenever it runs out of room, so adding at the end costs one step on average.</p>
 <h2 id="the-picture">The picture</h2>

@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="singly-linked-list-v3">Singly Linked List (Generic)</h1>
+<h1 id="singly-linked-list-generic">Singly Linked List (Generic)</h1>
 <p><strong>A generic singly linked list is the singly linked list written once with a type parameter T: each Node&lt;T&gt; holds a reference to a T and a next pointer, nodes are matched with equals, and every operation keeps its cost: O(1) at the beginning, O(n) to reach a position.</strong></p>
 <p><img alt="GenericSinglyLinkedList&amp;lt;Clue&amp;gt;: each Node&amp;lt;Clue&amp;gt; refers to a Clue and to the next node" src="docs/images/structure.png"></p>
 <p><em>GenericSinglyLinkedList&lt;Clue&gt;: each Node&lt;Clue&gt; refers to a Clue and to the next node</em></p>

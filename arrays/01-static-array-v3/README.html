@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="static-array-v3">Static Array (Generic)</h1>
+<h1 id="static-array-generic">Static Array (Generic)</h1>
 <p><strong>A generic static array is written once with a type parameter T and used for any element type: it stores references to objects, compares them with equals and compareTo instead of == and &lt;, and keeps every cost of the static array: O(1) access, O(n) shifting, a fixed capacity.</strong></p>
 <p><img alt="GenericStaticArray&amp;lt;Reading&amp;gt; with n = 7: each place holds a reference to a Reading object" src="docs/images/structure.png"></p>
 <p><em>GenericStaticArray&lt;Reading&gt; with n = 7: each place holds a reference to a Reading object</em></p>

@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="doubly-linked-list-v4">Doubly Linked List (Generic, Recursive)</h1>
+<h1 id="doubly-linked-list-generic-recursive">Doubly Linked List (Generic, Recursive)</h1>
 <p><strong>The generic recursive doubly linked list holds any type T in Node&lt;T&gt;s with prev and next, matches with equals, walks by recursion along next or prev, finds recursively and links in O(1), and works at both ends without recursion; each walk costs a frame per node.</strong></p>
 <p><img alt="A recursive search along prev from the tail: mountain, forest, then dog equals" src="docs/images/structure.png"></p>
 <p><em>A recursive search along prev from the tail: mountain, forest, then dog equals</em></p>

@@ -6,7 +6,7 @@ Working notes for continuing the course across sessions. The plan and every stan
 ## How to build
 
 ```bash
-cd /Users/jk/gitbase/datastructures/gradle-java
+cd /Users/jk/gitbase/datastructures/dsa-gradle-java
 tools/dskit/dskit.sh next                 # the next catalogue entry with no project yet
 tools/dskit/dskit.sh scaffold <slug> <package> <MainClass>
 tools/dskit/dskit.sh build <slug>         # docs, tests, thumbnail, video, animation, index
@@ -45,10 +45,8 @@ Folders are `<category>/<number>-<slug>-v<version>`: v1 loops, v2 recursive, v3 
 | dynamic-array-v1 to -v4 | the same |
 | singly-linked-list-v1 to -v4, doubly-linked-list-v1 to -v4 | the same |
 | circular-linked-list-v1, -v2 | the same |
-| circular-linked-list-v3, -v4 | not started |
-| skip-list-v1 | textbook names applied (key/value/forward/update); needs a new ds.toml and rebuild; then its versions |
-| stack-v1 | generic `ArrayStack<E>` code; needs a plain `String` stack with `top = -1`, a new ds.toml and rebuild; then `stack-v2` (generic) |
-| everything from `queue-v1` onwards | not started |
+| skip-list-v1 | textbook names applied; needs a new ds.toml and rebuild; then its versions |
+| everything else | code is being written first, in the Java, C++ and C courses together: [index.md](index.md) shows which projects have code. A project with code only has a starter `ds.toml` that still has to be written |
 
 Every video rendered before 27 December 2026 may show its drawn pictures blank (title and caption only):
 the slide renderer read the SVG's `height:auto` as zero. That is fixed in `videokit/slides/kinds.py`,

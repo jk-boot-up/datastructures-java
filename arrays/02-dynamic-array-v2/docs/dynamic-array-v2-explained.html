@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="dynamic-array-v2-explained">Dynamic Array (Recursive), Explained</h1>
+<h1 id="dynamic-array-recursive-explained">Dynamic Array (Recursive), Explained</h1>
 <h2 id="in-one-sentence">In one sentence</h2>
 <p>The recursive dynamic array grows and shrinks like any dynamic array, but copies, shifts, traverses and searches by calling itself on the rest, so each operation keeps its time and gains O(n) stack, and a large resize overflows.</p>
 <h2 id="the-picture">The picture</h2>

@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="dynamic-array-v4">Dynamic Array (Generic, Recursive)</h1>
+<h1 id="dynamic-array-generic-recursive">Dynamic Array (Generic, Recursive)</h1>
 <p><strong>The generic recursive dynamic array holds references to any type T, doubles when full and halves when a quarter full, finds elements with equals, and does every linear pass, including the copy inside a resize, as a recursion: the time is unchanged, the extra space is one frame per element, and a large resize overflows the stack.</strong></p>
 <p><img alt="A recursive resize copies references: copy(0) ... copy(3), then the base case copy(4)" src="docs/images/structure.png"></p>
 <p><em>A recursive resize copies references: copy(0) ... copy(3), then the base case copy(4)</em></p>

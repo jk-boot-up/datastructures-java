@@ -55,7 +55,7 @@ show(document.documentElement.getAttribute("data-theme"));
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t);
 try{localStorage.setItem("md-theme",b.dataset.t)}catch(e){}})})})();</script>
 <main>
-<h1 id="singly-linked-list-v4">Singly Linked List (Generic, Recursive)</h1>
+<h1 id="singly-linked-list-generic-recursive">Singly Linked List (Generic, Recursive)</h1>
 <p><strong>The generic recursive singly linked list holds any type T in Node&lt;T&gt;s, matches with equals, and writes every walk as a recursion on node.next, returning the new first node when it changes the list; the time is that of the loop version and the extra space is one frame per node visited.</strong></p>
 <p><img alt="search(new Clue(&quot;the red gate&quot;, 60)): each call asks equals, then passes the rest on" src="docs/images/structure.png"></p>
 <p><em>search(new Clue("the red gate", 60)): each call asks equals, then passes the rest on</em></p>
