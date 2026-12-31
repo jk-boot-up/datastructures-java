@@ -489,17 +489,20 @@ playBtn.addEventListener("click", () => { if (timer) stopPlay(); else startPlay(
 render();
 </script>
 <!-- videokit:narration -->
+<script src="https://jk-boot-up.github.io/voice/amy.js"></script>
 <script>
 /* videokit narration player: an Audio on/off switch and a play/pause
    button for the current step. It watches the page's own narration text,
-   works out which step is showing, and plays audio/step-N.m4a beside the
-   page (rendered by tools/videokit; not embedded, so the page stays small).
-   The clips are not in git, so where one is missing the browser's own voice
-   reads the step instead.
+   works out which step is showing, and plays the recording of Amy: on a website
+   from the shared voices site, on your own computer from audio/step-N.m4a
+   beside the page. Without a recording she reads the step inside the browser
+   (amy.js, loaded before this script). The list beside the switch also has the
+   computer's own voices.
    If the page already plays its own clips, only the pause button is added. */
 (function () {
   "use strict";
   var STEPS = ["Here is the station's first week. Seven temperatures, in seven separate variables, one for each day. Which day was the hottest? To answer that, we write six comparisons, one after another, by hand. What was the temperature on day number three? That needs a switch, with seven branches. The trouble is that nothing connects these variables. A loop cannot walk through them, and a second week would mean writing everything again. What we want is one name for the whole week, and a number for each day.", "That is exactly what an array gives us. We ask for ten places, side by side in memory, all under one name. The small numbers above the places are the indexes, and they start at zero. So Monday is at index zero, and Sunday is at index six. The number of places, ten, is the capacity. The number of readings stored, seven, is called n. The last three places, dashed, are free. Now one short loop finds the hottest day, and the same loop would work for a whole year.", "Now ask for Thursday, at index three. The computer does not look through Monday, Tuesday and Wednesday first. Every element takes four bytes, and they all touch. So it takes the base address, where element zero starts, and adds three times four. One calculation, and it is there. Element three million would take the same single step. A cost that stays the same, however many elements there are, is called order one.", "Changing a value is just as quick. The station finds that Saturday was really twenty six degrees, not twenty two. Saturday is at index five, so we go straight there and write the new value. One step, and nothing else moves.", "So far, we always knew the index. But suppose the question is turned around. Which day was twenty four degrees? Now we have a value, and no index, so there is no address to calculate. We have to look. Monday, no. Tuesday, no. Wednesday, no. Thursday, no. Friday, yes. Five comparisons. This is linear search. And if we ask for thirty degrees, we must check all seven, only to learn that it never happened. The more readings there are, the longer it takes. That is order n.", "Can we search faster? We can, if we keep a second copy of the readings, sorted from coldest to hottest. We are still looking for twenty four. But this time, we begin in the middle. The middle reading is twenty three. That is too small. And because the copy is sorted, everything to its left is too small as well. One comparison, and half of the readings are ruled out.", "Three readings are left. The middle one is twenty five. That is too big, so we can rule out everything to its right.", "One reading is left, and it is twenty four. Three comparisons, instead of five. That saving looks small, so imagine a million readings. To learn that a value is missing, linear search makes a million comparisons. This one, binary search, needs only twenty. It works because an array can jump to any middle in one step. The price is that sorting loses the order of the days, so the station keeps its original list too.", "Back to that original list, because a reading was left out. On Tuesday evening it was eighteen degrees, and that belongs straight after Tuesday, at index two. But the readings all touch. There is no gap to put it in. So everything from index two onwards has to move one place to the right. We start with the last reading, and work backwards. If we started at index two, each reading would be written over the next one, and the data would be lost.", "Now eighteen goes in, and n becomes eight. Writing it took one step. Making room for it took five. And from now on, an index is simply a place in the list of readings, not a day of the week.", "Another problem turns up. On Monday, the thermometer was standing in the sun, so that reading is wrong, and has to go. Monday is at the very front. When it is removed, all seven readings after it move one place left, to close the gap. So the nearer the front we insert or delete, the more has to move. At the front, that is every reading, which is order n. At the end, nothing moves at all.", "A new week begins, and it is getting warmer. Twenty seven, twenty eight and twenty nine go on the end, one step each. Then comes thirty. But n is now ten, the same as the capacity. The array is full. It cannot stretch into the next piece of memory, because something else may already be using it. So the reading is refused. This is called an overflow. And it is what the word static means. The capacity is fixed on the day the array is created.", "So how does the station keep a whole month? It creates a second array, with thirty one places, and copies all ten readings across, one by one. Now thirty fits, at index ten, and the old array can be thrown away. It works, but it cost ten copies. With a million readings, it would cost a million. So before you create a static array, ask how many elements it will need to hold. If you know the answer, it is an excellent choice.", "You may have noticed that the same job did not always cost the same. Take linear search, on a week of seven readings. If the value is at the front, we find it in one comparison. That is the best case. If it is at the very end, or not there at all, we need all seven. That is the worst case. And if it could be anywhere, then over many searches, we go about half way. For seven readings, that is four comparisons. That is the average case. Half of the list still grows as the list grows, so the average and the worst are both order n.", "Binary search has good and bad days too, but they are much closer together. The number under each reading is how many comparisons it takes to find it. The best case is the reading in the middle, found in one. The worst case is three. The average is a little over two. Even with a million readings, the worst case is only twenty. So the best is order one, and the average and the worst are order log n.", "For inserting and deleting, what matters is the position. At the end, nothing moves. That is the best case, order one. At the front, everything moves. That is the worst case, order n. On average, about half of the readings move, and that is order n as well. Reading by index has no bad days at all. It is one step, every time."];
+  var CLIPS = ["fdc4f7fa20485365", "de7ff89c54fc7911", "5bf958951ddf90b7", "e12777427101715c", "f7b7e22f8d1137a2", "a0e148dae0d88731", "0575e52b8485761d", "ab1c2aaa5bb0093d", "9032fe266516f2d1", "5ae288c5cadbdbb4", "f43ef12334f621fa", "986a946a100e8f2f", "f8314a1aa0f43253", "b6b5979eabe52213", "9c768bfeee82e20a", "481516c14e88fe85"], FROM = "https://jk-boot-up.github.io/datastructures-voices/amy/";
   var norm = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
   var box = document.getElementById("narration") || document.querySelector(".narration");
   if (!box || !STEPS.length) return;
@@ -507,7 +510,9 @@ render();
   var pageOwnsAudio = !!document.getElementById("audio");
   var current = null, step = -1, on = true;
   try { on = localStorage.getItem("vk-narration") !== "off"; } catch (e) {}
-  var synth = window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var amy = window.amySpeech || null, synth = amy || window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var atHome = !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (amy) amy.lazy = true;
 
   // Remember whichever clip the page (or this script) last started.
   var realPlay = HTMLMediaElement.prototype.play;
@@ -540,6 +545,31 @@ render();
   }
   var narrBtn = pageOwnsAudio ? null : button("vk-narration", "");
   var stepBtn = button("vk-step-audio", "");
+  var list = null;
+  if (amy && !pageOwnsAudio) {
+    list = document.createElement("select");
+    list.id = "vk-voice";
+    list.setAttribute("aria-label", "Voice of the narration");
+    list.title = "Voice of the narration";
+    list.style.cssText = "font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:5px 8px;max-width:11em";
+    bar.appendChild(list);
+    var voices = function () {
+      var chosen = amy.chosen();
+      list.textContent = "";
+      amy.getVoices().forEach(function (v) {
+        var o = new Option(v.name, v.name, false, v === chosen || !!chosen && v.name === chosen.name);
+        o.style.color = "#0f172a"; o.style.background = "#fff";
+        list.appendChild(o);
+      });
+      if (step >= 0) amy.prepare(norm(STEPS[step]), 1);
+    };
+    list.addEventListener("change", function () {
+      var talking = !!spoken || !!(current && !current.ended && !current.paused);
+      amy.choose(amy.getVoices().filter(function (v) { return v.name === list.value; })[0]);
+      if (talking) { stop(); play(step); }
+    });
+    amy.onvoiceschanged = voices;
+  }
   var note = document.createElement("span");
   note.id = "vk-note";
   note.style.cssText = "color:#94a3b8;font-size:.8rem;margin-left:8px";
@@ -559,31 +589,36 @@ render();
     if (spoken) { spoken = null; synth.cancel(); }
     label();
   }
-  // The browser's own voice, for a page whose clips are not there.
+  // Amy or a voice of the computer, for a page whose clips are not there.
   function speak(i) {
-    if (!synth || !window.SpeechSynthesisUtterance) {
+    if (!synth) {
       note.textContent = "Narration audio not found, and this browser has no voice of its own.";
       return;
     }
-    var u = new SpeechSynthesisUtterance(norm(STEPS[i]));
-    var voices = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
-    u.voice = voices.filter(function (v) { return /samantha|female|zira|jenny|aria/i.test(v.name); })[0] || voices[0] || null;
-    u.lang = "en-US"; u.rate = 0.85;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {      // no sound before the first click
+      note.textContent = "Click Play step to hear this step.";
+      return;
+    }
+    var u = amy ? { text: norm(STEPS[i]), voice: amy.chosen(), rate: 1 } : new SpeechSynthesisUtterance(norm(STEPS[i]));
+    if (amy) u.onstart = function () { if (i + 1 < STEPS.length) amy.prepare(norm(STEPS[i + 1]), 1); };
+    else { u.lang = "en-US"; u.rate = 0.85; }
     u.onend = u.onerror = function () { if (spoken === u) { spoken = null; label(); } };
     spoken = u;
     note.textContent = "";
     synth.cancel(); synth.resume(); synth.speak(u);
     label();
   }
-  function play(i) {
+  function play(i, again) {
     if (i < 0) return;
-    var a = new Audio("audio/step-" + (i + 1) + ".m4a");
+    if (amy && !(amy.chosen() || {}).amy) return speak(i);                   // the recordings are Amy's
+    var own = "audio/step-" + (i + 1) + ".m4a", web = FROM + CLIPS[i] + ".m4a";
+    var a = new Audio(atHome === !again ? own : web);
     a.play().then(function () { note.textContent = ""; }, function (e) {
       if (current !== a) return;                 // stopped, or another step by now
       if (e && e.name === "NotAllowedError") {
         note.textContent = "Click Play step to hear this step.";
         current = null;
-      } else { current = null; speak(i); }
+      } else { current = null; if (again) speak(i); else play(i, true); }
       label();
     });
   }
@@ -637,6 +672,7 @@ render();
   new MutationObserver(changed).observe(box, { childList: true, subtree: true, characterData: true });
   window.addEventListener("pagehide", stop);
   changed();
+  if (list) voices();
   label();
 })();
 </script>

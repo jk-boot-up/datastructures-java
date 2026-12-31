@@ -297,17 +297,20 @@ playBtn.addEventListener("click", () => { if (timer) stopPlay(); else startPlay(
 render();
 </script>
 <!-- videokit:narration -->
+<script src="https://jk-boot-up.github.io/voice/amy.js"></script>
 <script>
 /* videokit narration player: an Audio on/off switch and a play/pause
    button for the current step. It watches the page's own narration text,
-   works out which step is showing, and plays audio/step-N.m4a beside the
-   page (rendered by tools/videokit; not embedded, so the page stays small).
-   The clips are not in git, so where one is missing the browser's own voice
-   reads the step instead.
+   works out which step is showing, and plays the recording of Amy: on a website
+   from the shared voices site, on your own computer from audio/step-N.m4a
+   beside the page. Without a recording she reads the step inside the browser
+   (amy.js, loaded before this script). The list beside the switch also has the
+   computer's own voices.
    If the page already plays its own clips, only the pause button is added. */
 (function () {
   "use strict";
   var STEPS = ["A chess club wants to know its best player. Each player has a place in the ranking, and one is the best. Player six plays against player two. Two is better, so two wins and goes above. That is a tournament for two.", "Nine and four play as well, and four wins. Now the two winners play against each other, and two wins again. So one more game makes a tournament for four. Each time, the size doubles: one, two, four, eight.", "The North club has seven players. Seven is one and two and four, so it has three tournaments of these sizes. The South club has three players, one and two. There are never two tournaments of the same size, because those two would play, and become one. The best player of a club is one of the few on top.", "Now the two clubs become one. It works like adding two numbers, from the smallest size to the largest. Both clubs have a tournament for one. Five and ten play, and that makes a tournament for two. It is carried over to the next size.", "Now there are three tournaments for two. One of them stays. The other two play, and that makes one for four. There is one for four already, so these two play as well, and we have one for eight. Three games, and the clubs are one, with ten players: two and eight.", "The best player leaves the club. We compare the ones on top, a three and a one, so it is number one. Below this player are three tournaments, for four, for two and for one. That is a heap too!", "So we merge it with the rest, in the same way. Eight stays alone. Three and five play, and then two and three. Now there are nine players, one and eight, and number two is the best. It took three comparisons in all.", "If all of them leave, one after another, they go in the order of the ranking: two, three, four, and so on, up to ten.", "What does it cost? One thousand players joined, with one comparison each on average, and nine at worst. Two clubs of one thousand became one with six comparisons. When the best one left, that took twelve on average, and eighteen at worst. So inserting is O of one on average and O of log n at worst. Merging, seeing the best one and removing it are O of log n, even at worst. The space is O of n, with two pointers and a number for each player. To sum up: keep trees of sizes one, two, four and eight, and merging is as easy as adding. Thanks for watching."];
+  var CLIPS = ["3db2c0b47d242592", "dad49159095e9017", "c9e5dc6ffe320a33", "1dd788bd1839f810", "2f4dd8ec89fd79ab", "1dd876fc3fe6f126", "ec09d76a9a0330c2", "96557935e2196ae5", "fe54c1655b7b62ac"], FROM = "https://jk-boot-up.github.io/datastructures-voices/amy/";
   var norm = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
   var box = document.getElementById("narration") || document.querySelector(".narration");
   if (!box || !STEPS.length) return;
@@ -315,7 +318,9 @@ render();
   var pageOwnsAudio = !!document.getElementById("audio");
   var current = null, step = -1, on = true;
   try { on = localStorage.getItem("vk-narration") !== "off"; } catch (e) {}
-  var synth = window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var amy = window.amySpeech || null, synth = amy || window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var atHome = !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (amy) amy.lazy = true;
 
   // Remember whichever clip the page (or this script) last started.
   var realPlay = HTMLMediaElement.prototype.play;
@@ -348,6 +353,31 @@ render();
   }
   var narrBtn = pageOwnsAudio ? null : button("vk-narration", "");
   var stepBtn = button("vk-step-audio", "");
+  var list = null;
+  if (amy && !pageOwnsAudio) {
+    list = document.createElement("select");
+    list.id = "vk-voice";
+    list.setAttribute("aria-label", "Voice of the narration");
+    list.title = "Voice of the narration";
+    list.style.cssText = "font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:5px 8px;max-width:11em";
+    bar.appendChild(list);
+    var voices = function () {
+      var chosen = amy.chosen();
+      list.textContent = "";
+      amy.getVoices().forEach(function (v) {
+        var o = new Option(v.name, v.name, false, v === chosen || !!chosen && v.name === chosen.name);
+        o.style.color = "#0f172a"; o.style.background = "#fff";
+        list.appendChild(o);
+      });
+      if (step >= 0) amy.prepare(norm(STEPS[step]), 1);
+    };
+    list.addEventListener("change", function () {
+      var talking = !!spoken || !!(current && !current.ended && !current.paused);
+      amy.choose(amy.getVoices().filter(function (v) { return v.name === list.value; })[0]);
+      if (talking) { stop(); play(step); }
+    });
+    amy.onvoiceschanged = voices;
+  }
   var note = document.createElement("span");
   note.id = "vk-note";
   note.style.cssText = "color:#94a3b8;font-size:.8rem;margin-left:8px";
@@ -367,31 +397,36 @@ render();
     if (spoken) { spoken = null; synth.cancel(); }
     label();
   }
-  // The browser's own voice, for a page whose clips are not there.
+  // Amy or a voice of the computer, for a page whose clips are not there.
   function speak(i) {
-    if (!synth || !window.SpeechSynthesisUtterance) {
+    if (!synth) {
       note.textContent = "Narration audio not found, and this browser has no voice of its own.";
       return;
     }
-    var u = new SpeechSynthesisUtterance(norm(STEPS[i]));
-    var voices = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
-    u.voice = voices.filter(function (v) { return /samantha|female|zira|jenny|aria/i.test(v.name); })[0] || voices[0] || null;
-    u.lang = "en-US"; u.rate = 0.85;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {      // no sound before the first click
+      note.textContent = "Click Play step to hear this step.";
+      return;
+    }
+    var u = amy ? { text: norm(STEPS[i]), voice: amy.chosen(), rate: 1 } : new SpeechSynthesisUtterance(norm(STEPS[i]));
+    if (amy) u.onstart = function () { if (i + 1 < STEPS.length) amy.prepare(norm(STEPS[i + 1]), 1); };
+    else { u.lang = "en-US"; u.rate = 0.85; }
     u.onend = u.onerror = function () { if (spoken === u) { spoken = null; label(); } };
     spoken = u;
     note.textContent = "";
     synth.cancel(); synth.resume(); synth.speak(u);
     label();
   }
-  function play(i) {
+  function play(i, again) {
     if (i < 0) return;
-    var a = new Audio("audio/step-" + (i + 1) + ".m4a");
+    if (amy && !(amy.chosen() || {}).amy) return speak(i);                   // the recordings are Amy's
+    var own = "audio/step-" + (i + 1) + ".m4a", web = FROM + CLIPS[i] + ".m4a";
+    var a = new Audio(atHome === !again ? own : web);
     a.play().then(function () { note.textContent = ""; }, function (e) {
       if (current !== a) return;                 // stopped, or another step by now
       if (e && e.name === "NotAllowedError") {
         note.textContent = "Click Play step to hear this step.";
         current = null;
-      } else { current = null; speak(i); }
+      } else { current = null; if (again) speak(i); else play(i, true); }
       label();
     });
   }
@@ -445,6 +480,7 @@ render();
   new MutationObserver(changed).observe(box, { childList: true, subtree: true, characterData: true });
   window.addEventListener("pagehide", stop);
   changed();
+  if (list) voices();
   label();
 })();
 </script>

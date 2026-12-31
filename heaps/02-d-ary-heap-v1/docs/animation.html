@@ -289,17 +289,20 @@ playBtn.addEventListener("click", () => { if (timer) stopPlay(); else startPlay(
 render();
 </script>
 <!-- videokit:narration -->
+<script src="https://jk-boot-up.github.io/voice/amy.js"></script>
 <script>
 /* videokit narration player: an Audio on/off switch and a play/pause
    button for the current step. It watches the page's own narration text,
-   works out which step is showing, and plays audio/step-N.m4a beside the
-   page (rendered by tools/videokit; not embedded, so the page stays small).
-   The clips are not in git, so where one is missing the browser's own voice
-   reads the step instead.
+   works out which step is showing, and plays the recording of Amy: on a website
+   from the shared voices site, on your own computer from audio/step-N.m4a
+   beside the page. Without a recording she reads the step inside the browser
+   (amy.js, loaded before this script). The list beside the switch also has the
+   computer's own voices.
    If the page already plays its own clips, only the pause button is added. */
 (function () {
   "use strict";
   var STEPS = ["In a binary heap, nobody is more urgent than the one above, and below each patient there are two others. A million patients make twenty rows. Somebody very urgent comes in at the end, and has to climb them all. Can the way be made shorter?", "Yes. Let each patient have four others below, instead of two. The rule is the same as before: nobody is more urgent than the one above. But now the rows are wider, and there are fewer of them. A million patients make only eleven rows. This is a d-ary heap, where d is the number of ways down. Here d is four.", "The rows are still kept one after another in one array. Where is the one above? Take the place, subtract one, and divide by four. For place seven, that gives one. So above the five is the three.", "A one comes in at the end, and climbs past the eight and past the two. In each row it is compared with only one patient, the one above. So with fewer rows, climbing gets cheaper. Two comparisons, and the one is at the top.", "The one is called in, and the last patient, the eight, takes the empty place. It has to sink. But first we must find the most urgent of the four below, and that needs more comparisons than with two. So the way down is shorter, but each step costs more.", "So how many ways down are best? The demo tried it with one thousand patients. With two ways, putting all in takes over two thousand comparisons, and with sixteen ways only half as many. But calling all in is cheapest with two or three, and with sixteen it is more than twice as much. If many come in and few are called, take more ways. Otherwise, three or four are a good choice.", "What does it cost? With four ways down, a new patient climbs half a row on average, and four at worst. The last one sinks four rows on average, and five at worst. Looking who is first is O of one. Putting in is O of log n, divided by log d. Calling in is that number multiplied by d. The space is one array, O of n. And the four below a place lie side by side in memory, which a real computer reads very quickly. To sum up: the number of ways is a choice, between a short way up and an easy way down. Thanks for watching."];
+  var CLIPS = ["bcd060061de1cc2e", "b2c5671d2ebb61e4", "9c0eceb064ed574a", "696381e39829141b", "18595edecfd06ff5", "d10a51ec937a89ec", "80ccb6fde841ea6f"], FROM = "https://jk-boot-up.github.io/datastructures-voices/amy/";
   var norm = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
   var box = document.getElementById("narration") || document.querySelector(".narration");
   if (!box || !STEPS.length) return;
@@ -307,7 +310,9 @@ render();
   var pageOwnsAudio = !!document.getElementById("audio");
   var current = null, step = -1, on = true;
   try { on = localStorage.getItem("vk-narration") !== "off"; } catch (e) {}
-  var synth = window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var amy = window.amySpeech || null, synth = amy || window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var atHome = !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (amy) amy.lazy = true;
 
   // Remember whichever clip the page (or this script) last started.
   var realPlay = HTMLMediaElement.prototype.play;
@@ -340,6 +345,31 @@ render();
   }
   var narrBtn = pageOwnsAudio ? null : button("vk-narration", "");
   var stepBtn = button("vk-step-audio", "");
+  var list = null;
+  if (amy && !pageOwnsAudio) {
+    list = document.createElement("select");
+    list.id = "vk-voice";
+    list.setAttribute("aria-label", "Voice of the narration");
+    list.title = "Voice of the narration";
+    list.style.cssText = "font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:5px 8px;max-width:11em";
+    bar.appendChild(list);
+    var voices = function () {
+      var chosen = amy.chosen();
+      list.textContent = "";
+      amy.getVoices().forEach(function (v) {
+        var o = new Option(v.name, v.name, false, v === chosen || !!chosen && v.name === chosen.name);
+        o.style.color = "#0f172a"; o.style.background = "#fff";
+        list.appendChild(o);
+      });
+      if (step >= 0) amy.prepare(norm(STEPS[step]), 1);
+    };
+    list.addEventListener("change", function () {
+      var talking = !!spoken || !!(current && !current.ended && !current.paused);
+      amy.choose(amy.getVoices().filter(function (v) { return v.name === list.value; })[0]);
+      if (talking) { stop(); play(step); }
+    });
+    amy.onvoiceschanged = voices;
+  }
   var note = document.createElement("span");
   note.id = "vk-note";
   note.style.cssText = "color:#94a3b8;font-size:.8rem;margin-left:8px";
@@ -359,31 +389,36 @@ render();
     if (spoken) { spoken = null; synth.cancel(); }
     label();
   }
-  // The browser's own voice, for a page whose clips are not there.
+  // Amy or a voice of the computer, for a page whose clips are not there.
   function speak(i) {
-    if (!synth || !window.SpeechSynthesisUtterance) {
+    if (!synth) {
       note.textContent = "Narration audio not found, and this browser has no voice of its own.";
       return;
     }
-    var u = new SpeechSynthesisUtterance(norm(STEPS[i]));
-    var voices = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
-    u.voice = voices.filter(function (v) { return /samantha|female|zira|jenny|aria/i.test(v.name); })[0] || voices[0] || null;
-    u.lang = "en-US"; u.rate = 0.85;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {      // no sound before the first click
+      note.textContent = "Click Play step to hear this step.";
+      return;
+    }
+    var u = amy ? { text: norm(STEPS[i]), voice: amy.chosen(), rate: 1 } : new SpeechSynthesisUtterance(norm(STEPS[i]));
+    if (amy) u.onstart = function () { if (i + 1 < STEPS.length) amy.prepare(norm(STEPS[i + 1]), 1); };
+    else { u.lang = "en-US"; u.rate = 0.85; }
     u.onend = u.onerror = function () { if (spoken === u) { spoken = null; label(); } };
     spoken = u;
     note.textContent = "";
     synth.cancel(); synth.resume(); synth.speak(u);
     label();
   }
-  function play(i) {
+  function play(i, again) {
     if (i < 0) return;
-    var a = new Audio("audio/step-" + (i + 1) + ".m4a");
+    if (amy && !(amy.chosen() || {}).amy) return speak(i);                   // the recordings are Amy's
+    var own = "audio/step-" + (i + 1) + ".m4a", web = FROM + CLIPS[i] + ".m4a";
+    var a = new Audio(atHome === !again ? own : web);
     a.play().then(function () { note.textContent = ""; }, function (e) {
       if (current !== a) return;                 // stopped, or another step by now
       if (e && e.name === "NotAllowedError") {
         note.textContent = "Click Play step to hear this step.";
         current = null;
-      } else { current = null; speak(i); }
+      } else { current = null; if (again) speak(i); else play(i, true); }
       label();
     });
   }
@@ -437,6 +472,7 @@ render();
   new MutationObserver(changed).observe(box, { childList: true, subtree: true, characterData: true });
   window.addEventListener("pagehide", stop);
   changed();
+  if (list) voices();
   label();
 })();
 </script>

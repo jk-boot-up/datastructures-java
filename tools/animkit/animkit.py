@@ -148,7 +148,7 @@ def controls():
         for page in sorted((ROOT / course).glob("*/*/docs/animation.html")):
             page.write_text(animation.inject(page.read_text(), animation.steps(page)))
             n += 1
-    script = "%s\n<script>\n%s</script>\n%s\n" % (animation.BEGIN, Path(__file__).with_name("web").joinpath("live.js").read_text(), animation.END)
+    script = "%s\n%s\n<script>\n%s</script>\n%s\n" % (animation.BEGIN, animation.AMY, Path(__file__).with_name("web").joinpath("live.js").read_text(), animation.END)
     for pattern in LIVE:
         for page in sorted(ROOT.glob(pattern)):
             html = animation.BLOCK.sub("", page.read_text())
@@ -163,12 +163,30 @@ def check():
     """Every animation page of the repository must have the audio switch and the three themes."""
     pages = [p for pattern in ("*/[0-9][0-9]-*/docs/animation.html",) + LIVE for p in sorted(ROOT.glob(pattern))]
     bad = [p for p in pages for t in [p.read_text()]
-           if not ("Audio: off" in t and "☀ Light" in t and "◐ Medium" in t and "☾ Dark" in t and animation.BEGIN in t)]
+           if not ("Audio: off" in t and "☀ Light" in t and "◐ Medium" in t and "☾ Dark" in t and animation.BEGIN in t and animation.AMY in t)]
     for p in bad:
-        print("no audio switch or themes: %s" % p.relative_to(ROOT))
+        print("no audio switch, themes or Amy: %s" % p.relative_to(ROOT))
     if bad:
         raise SystemExit(1)
-    print("%d animation pages, all with an audio switch and three themes" % len(pages))
+    print("%d animation pages, all with an audio switch, Amy's voice and three themes" % len(pages))
+
+
+def voices(folder):
+    """Copy the recordings that the website still misses to a checkout of datastructures-voices."""
+    out, new, lost = Path(folder).expanduser() / "amy", 0, []
+    out.mkdir(parents=True, exist_ok=True)
+    for page in sorted(ROOT.glob("*/[0-9][0-9]-*/docs/animation.html")):
+        for n, text in enumerate(animation.steps(page), 1):
+            to, own = out / (animation.clip_name(text) + ".m4a"), page.parent / "audio" / ("step-%d.m4a" % n)
+            if text and not to.exists():
+                if own.exists():
+                    to.write_bytes(own.read_bytes())
+                    new += 1
+                else:
+                    lost.append("%s step %d" % (page.relative_to(ROOT), n))
+    print("%d new recordings, %d in all" % (new, len(list(out.glob("*.m4a")))))
+    for l in lost:
+        print("not recorded: " + l)
 
 
 def main(argv):
@@ -179,6 +197,8 @@ def main(argv):
         check()
     elif cmd == "controls":
         controls()
+    elif cmd == "voices" and slugs:
+        voices(slugs[0])
     elif cmd == "check":
         check()
     elif cmd == "guides" and slugs:

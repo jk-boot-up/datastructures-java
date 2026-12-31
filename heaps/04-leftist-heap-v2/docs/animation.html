@@ -285,17 +285,20 @@ playBtn.addEventListener("click", () => { if (timer) stopPlay(); else startPlay(
 render();
 </script>
 <!-- videokit:narration -->
+<script src="https://jk-boot-up.github.io/voice/amy.js"></script>
 <script>
 /* videokit narration player: an Audio on/off switch and a play/pause
    button for the current step. It watches the page's own narration text,
-   works out which step is showing, and plays audio/step-N.m4a beside the
-   page (rendered by tools/videokit; not embedded, so the page stays small).
-   The clips are not in git, so where one is missing the browser's own voice
-   reads the step instead.
+   works out which step is showing, and plays the recording of Amy: on a website
+   from the shared voices site, on your own computer from audio/step-N.m4a
+   beside the page. Without a recording she reads the step inside the browser
+   (amy.js, loaded before this script). The list beside the switch also has the
+   computer's own voices.
    If the page already plays its own clips, only the pause button is added. */
 (function () {
   "use strict";
   var STEPS = ["Two hospitals each have a waiting list. The most urgent patient is called in first, and one is more urgent than nine. Tonight one hospital closes, and all its patients move to the other one. So two lists must become one. If the lists are heaps in arrays, the patients go in one by one. For one thousand patients, that is one thousand insertions.", "So we build the heap from nodes with pointers instead. North has four patients, and South has three. As in every heap, nobody is more urgent than the one above. So the most urgent patient is at the top: a four in North, and a three in South.", "There is one more rule. From any node, an empty place is never nearer on the left than on the right. So the tree leans to the left, and that is why it is called leftist. The way that always goes right is short. In North, it is only four and five. Even with a million patients, it has nineteen at most.", "Now we merge. We walk down the two right sides together, and the more urgent one always goes above. Three is before four, four is before six, and five is before six. That is three comparisons, and everything that hangs on the left just comes along.", "On the way back up, the rule is checked at each node. Where the right side has become the longer one, the two sides change places. That costs nothing but two pointers. And here is the one list, with all seven patients, and the three on top.", "And now the nice part. Everything else is a merge too. A new patient arrives, with a two. One patient alone is a heap of one. So we merge it, with one comparison, and the two is on top.", "When the most urgent patient is called in, two parts are left below, a left one and a right one. Both are heaps. So we merge them, and we have one heap again. Called in one after another, the patients come out as three, four, five, six, seven, eight, nine.", "Here the merge is written so that it calls itself. The more urgent of the two tops stays above. Its right side is merged with the other heap, by the same method. When one of the two is empty, there is nothing left to do. There is one call for each step along the right sides. With two thousand patients that was fifteen calls at most, so the call stack cannot overflow.", "What does it cost? Two lists of one thousand patients were merged with thirteen comparisons, instead of one thousand insertions. A new patient took five on average, and eight at worst. Calling one in took ten on average, and fourteen at worst. So merging, inserting and removing are all O of log n, even at worst, whatever the order of arrival. Seeing who is first is O of one. The price is space, two pointers and a number for each patient, which is O of n. To sum up: keep one side short, and do all the work there. Thanks for watching."];
+  var CLIPS = ["89274f02ae995622", "c815927e24de8d68", "4406f8a73e7995c1", "db18b10e880aa965", "4356e06094f10d39", "9bc7bf29eba74099", "0d77c4b26cbeadcf", "9eac538cc32d8acc", "f3629c30a129be6d"], FROM = "https://jk-boot-up.github.io/datastructures-voices/amy/";
   var norm = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
   var box = document.getElementById("narration") || document.querySelector(".narration");
   if (!box || !STEPS.length) return;
@@ -303,7 +306,9 @@ render();
   var pageOwnsAudio = !!document.getElementById("audio");
   var current = null, step = -1, on = true;
   try { on = localStorage.getItem("vk-narration") !== "off"; } catch (e) {}
-  var synth = window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var amy = window.amySpeech || null, synth = amy || window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var atHome = !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (amy) amy.lazy = true;
 
   // Remember whichever clip the page (or this script) last started.
   var realPlay = HTMLMediaElement.prototype.play;
@@ -336,6 +341,31 @@ render();
   }
   var narrBtn = pageOwnsAudio ? null : button("vk-narration", "");
   var stepBtn = button("vk-step-audio", "");
+  var list = null;
+  if (amy && !pageOwnsAudio) {
+    list = document.createElement("select");
+    list.id = "vk-voice";
+    list.setAttribute("aria-label", "Voice of the narration");
+    list.title = "Voice of the narration";
+    list.style.cssText = "font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:5px 8px;max-width:11em";
+    bar.appendChild(list);
+    var voices = function () {
+      var chosen = amy.chosen();
+      list.textContent = "";
+      amy.getVoices().forEach(function (v) {
+        var o = new Option(v.name, v.name, false, v === chosen || !!chosen && v.name === chosen.name);
+        o.style.color = "#0f172a"; o.style.background = "#fff";
+        list.appendChild(o);
+      });
+      if (step >= 0) amy.prepare(norm(STEPS[step]), 1);
+    };
+    list.addEventListener("change", function () {
+      var talking = !!spoken || !!(current && !current.ended && !current.paused);
+      amy.choose(amy.getVoices().filter(function (v) { return v.name === list.value; })[0]);
+      if (talking) { stop(); play(step); }
+    });
+    amy.onvoiceschanged = voices;
+  }
   var note = document.createElement("span");
   note.id = "vk-note";
   note.style.cssText = "color:#94a3b8;font-size:.8rem;margin-left:8px";
@@ -355,31 +385,36 @@ render();
     if (spoken) { spoken = null; synth.cancel(); }
     label();
   }
-  // The browser's own voice, for a page whose clips are not there.
+  // Amy or a voice of the computer, for a page whose clips are not there.
   function speak(i) {
-    if (!synth || !window.SpeechSynthesisUtterance) {
+    if (!synth) {
       note.textContent = "Narration audio not found, and this browser has no voice of its own.";
       return;
     }
-    var u = new SpeechSynthesisUtterance(norm(STEPS[i]));
-    var voices = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
-    u.voice = voices.filter(function (v) { return /samantha|female|zira|jenny|aria/i.test(v.name); })[0] || voices[0] || null;
-    u.lang = "en-US"; u.rate = 0.85;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {      // no sound before the first click
+      note.textContent = "Click Play step to hear this step.";
+      return;
+    }
+    var u = amy ? { text: norm(STEPS[i]), voice: amy.chosen(), rate: 1 } : new SpeechSynthesisUtterance(norm(STEPS[i]));
+    if (amy) u.onstart = function () { if (i + 1 < STEPS.length) amy.prepare(norm(STEPS[i + 1]), 1); };
+    else { u.lang = "en-US"; u.rate = 0.85; }
     u.onend = u.onerror = function () { if (spoken === u) { spoken = null; label(); } };
     spoken = u;
     note.textContent = "";
     synth.cancel(); synth.resume(); synth.speak(u);
     label();
   }
-  function play(i) {
+  function play(i, again) {
     if (i < 0) return;
-    var a = new Audio("audio/step-" + (i + 1) + ".m4a");
+    if (amy && !(amy.chosen() || {}).amy) return speak(i);                   // the recordings are Amy's
+    var own = "audio/step-" + (i + 1) + ".m4a", web = FROM + CLIPS[i] + ".m4a";
+    var a = new Audio(atHome === !again ? own : web);
     a.play().then(function () { note.textContent = ""; }, function (e) {
       if (current !== a) return;                 // stopped, or another step by now
       if (e && e.name === "NotAllowedError") {
         note.textContent = "Click Play step to hear this step.";
         current = null;
-      } else { current = null; speak(i); }
+      } else { current = null; if (again) speak(i); else play(i, true); }
       label();
     });
   }
@@ -433,6 +468,7 @@ render();
   new MutationObserver(changed).observe(box, { childList: true, subtree: true, characterData: true });
   window.addEventListener("pagehide", stop);
   changed();
+  if (list) voices();
   label();
 })();
 </script>

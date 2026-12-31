@@ -6,6 +6,7 @@
 #                                              version of a structure
 #   tools/animkit/animkit.sh pages <slug>...   the same without voicing anything
 #   tools/animkit/animkit.sh controls          the newest theme and audio controls in every page
+#   tools/animkit/animkit.sh voices <folder>  copy new recordings to a checkout of datastructures-voices
 #   tools/animkit/animkit.sh check             every page has the audio switch and the themes
 #   tools/animkit/animkit.sh guides <slug>...  README.md, the explained story and its pictures, for the
 #                                              projects without documents of their own ("guides all")

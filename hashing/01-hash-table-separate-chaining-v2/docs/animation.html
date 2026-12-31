@@ -341,17 +341,20 @@ playBtn.addEventListener("click", () => { if (timer) stopPlay(); else startPlay(
 render();
 </script>
 <!-- videokit:narration -->
+<script src="https://jk-boot-up.github.io/voice/amy.js"></script>
 <script>
 /* videokit narration player: an Audio on/off switch and a play/pause
    button for the current step. It watches the page's own narration text,
-   works out which step is showing, and plays audio/step-N.m4a beside the
-   page (rendered by tools/videokit; not embedded, so the page stays small).
-   The clips are not in git, so where one is missing the browser's own voice
-   reads the step instead.
+   works out which step is showing, and plays the recording of Amy: on a website
+   from the shared voices site, on your own computer from audio/step-N.m4a
+   beside the page. Without a recording she reads the step inside the browser
+   (amy.js, loaded before this script). The list beside the switch also has the
+   computer's own voices.
    If the page already plays its own clips, only the pause button is added. */
 (function () {
   "use strict";
   var STEPS = ["A library has one thousand books, in the order they arrived. To find one, somebody walks along the shelves and reads titles, five hundred of them on average. Sorting the books helps, but then each new book must be squeezed into its place. Could the title itself tell us the shelf?", "It can. Inside a computer, each letter is a number. We take the first letter's number, multiply it by thirty one, add the next letter, and go on like that. For Emma, this gives a little more than two million. This number is called the hash. Now divide it by the number of shelves, which is eight, and keep the remainder. It is four, so Emma goes on shelf four.", "The same sum is done for every book. When somebody asks for Dracula, the sum is done again, and it leads straight to shelf two. No searching at all, whether the library has five books or five million. This is a hash table.", "But Ivanhoe leads to shelf four too, where Emma already is. This is called a collision. It cannot be avoided, because there are far more titles than shelves. So each shelf holds a chain: a small linked list. Emma now takes two comparisons. And a book on an empty shelf is known to be missing at once.", "Here the chain is searched by a function that calls itself. Is this the book? If not, ask the same question for the rest of the chain. If the chain is at its end, the book is not here. For Emma, that is two calls. Chains are short, so the calls stay few.", "If books keep coming, the chains grow, and the table gets slow. So there is a rule: at most three books for every four shelves. A seventh book would be too many, so the number of shelves is doubled to sixteen. Now every sum is divided by sixteen instead of eight, and each book goes to its new shelf. Emma and Ivanhoe are no longer together.", "Putting Emma in a second time does not add a book. The table finds the old one and changes its author. To take Dracula away, go to its shelf, and take it out of the chain. Every operation begins in the same way: do the sum, go to the shelf, and look only there.", "How fast is it? Among one thousand books, one comparison is the best case, the average is one point four, and the worst is three. Ten times as many books would not change that, because the shelves grow with them. So getting, putting and taking away are O of one on average.", "And the worst case? If all keys had the same hash, they would all be in one chain, and the table would be only a slow list: O of n. This hardly ever happens by itself, but such keys can be chosen on purpose. The recursive search would then also need one waiting call for each of them. The space is O of n, with some empty shelves. To sum up: a hash table works out where a thing is, instead of looking for it. It is one of the most useful structures there are. Thanks for watching."];
+  var CLIPS = ["75b6c49c6e77e26f", "6d88c33047fe2a13", "96c1a8851b80c03f", "3efb558957ee8c0d", "e8953308a5323ff0", "b82e6d801cb6c554", "4545d1b4c4d5cd7a", "9f73c6414ee3d246", "676c5ef8fc62804d"], FROM = "https://jk-boot-up.github.io/datastructures-voices/amy/";
   var norm = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
   var box = document.getElementById("narration") || document.querySelector(".narration");
   if (!box || !STEPS.length) return;
@@ -359,7 +362,9 @@ render();
   var pageOwnsAudio = !!document.getElementById("audio");
   var current = null, step = -1, on = true;
   try { on = localStorage.getItem("vk-narration") !== "off"; } catch (e) {}
-  var synth = window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var amy = window.amySpeech || null, synth = amy || window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var atHome = !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (amy) amy.lazy = true;
 
   // Remember whichever clip the page (or this script) last started.
   var realPlay = HTMLMediaElement.prototype.play;
@@ -392,6 +397,31 @@ render();
   }
   var narrBtn = pageOwnsAudio ? null : button("vk-narration", "");
   var stepBtn = button("vk-step-audio", "");
+  var list = null;
+  if (amy && !pageOwnsAudio) {
+    list = document.createElement("select");
+    list.id = "vk-voice";
+    list.setAttribute("aria-label", "Voice of the narration");
+    list.title = "Voice of the narration";
+    list.style.cssText = "font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:5px 8px;max-width:11em";
+    bar.appendChild(list);
+    var voices = function () {
+      var chosen = amy.chosen();
+      list.textContent = "";
+      amy.getVoices().forEach(function (v) {
+        var o = new Option(v.name, v.name, false, v === chosen || !!chosen && v.name === chosen.name);
+        o.style.color = "#0f172a"; o.style.background = "#fff";
+        list.appendChild(o);
+      });
+      if (step >= 0) amy.prepare(norm(STEPS[step]), 1);
+    };
+    list.addEventListener("change", function () {
+      var talking = !!spoken || !!(current && !current.ended && !current.paused);
+      amy.choose(amy.getVoices().filter(function (v) { return v.name === list.value; })[0]);
+      if (talking) { stop(); play(step); }
+    });
+    amy.onvoiceschanged = voices;
+  }
   var note = document.createElement("span");
   note.id = "vk-note";
   note.style.cssText = "color:#94a3b8;font-size:.8rem;margin-left:8px";
@@ -411,31 +441,36 @@ render();
     if (spoken) { spoken = null; synth.cancel(); }
     label();
   }
-  // The browser's own voice, for a page whose clips are not there.
+  // Amy or a voice of the computer, for a page whose clips are not there.
   function speak(i) {
-    if (!synth || !window.SpeechSynthesisUtterance) {
+    if (!synth) {
       note.textContent = "Narration audio not found, and this browser has no voice of its own.";
       return;
     }
-    var u = new SpeechSynthesisUtterance(norm(STEPS[i]));
-    var voices = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
-    u.voice = voices.filter(function (v) { return /samantha|female|zira|jenny|aria/i.test(v.name); })[0] || voices[0] || null;
-    u.lang = "en-US"; u.rate = 0.85;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {      // no sound before the first click
+      note.textContent = "Click Play step to hear this step.";
+      return;
+    }
+    var u = amy ? { text: norm(STEPS[i]), voice: amy.chosen(), rate: 1 } : new SpeechSynthesisUtterance(norm(STEPS[i]));
+    if (amy) u.onstart = function () { if (i + 1 < STEPS.length) amy.prepare(norm(STEPS[i + 1]), 1); };
+    else { u.lang = "en-US"; u.rate = 0.85; }
     u.onend = u.onerror = function () { if (spoken === u) { spoken = null; label(); } };
     spoken = u;
     note.textContent = "";
     synth.cancel(); synth.resume(); synth.speak(u);
     label();
   }
-  function play(i) {
+  function play(i, again) {
     if (i < 0) return;
-    var a = new Audio("audio/step-" + (i + 1) + ".m4a");
+    if (amy && !(amy.chosen() || {}).amy) return speak(i);                   // the recordings are Amy's
+    var own = "audio/step-" + (i + 1) + ".m4a", web = FROM + CLIPS[i] + ".m4a";
+    var a = new Audio(atHome === !again ? own : web);
     a.play().then(function () { note.textContent = ""; }, function (e) {
       if (current !== a) return;                 // stopped, or another step by now
       if (e && e.name === "NotAllowedError") {
         note.textContent = "Click Play step to hear this step.";
         current = null;
-      } else { current = null; speak(i); }
+      } else { current = null; if (again) speak(i); else play(i, true); }
       label();
     });
   }
@@ -489,6 +524,7 @@ render();
   new MutationObserver(changed).observe(box, { childList: true, subtree: true, characterData: true });
   window.addEventListener("pagehide", stop);
   changed();
+  if (list) voices();
   label();
 })();
 </script>

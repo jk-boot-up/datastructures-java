@@ -22,6 +22,10 @@ from . import audio, narrate, tts
 
 WEB = Path(__file__).parent / "web"
 BEGIN, END = "<!-- videokit:narration -->", "<!-- /videokit:narration -->"
+# Amy, the course voice, for pages without clips: window.amySpeech, shared by all the websites.
+AMY = '<script src="https://jk-boot-up.github.io/voice/amy.js"></script>'
+# Her recordings, one for each text, so that the courses in Java, C++ and C share them.
+CLIPS = "https://jk-boot-up.github.io/datastructures-voices/amy/"
 BLOCK = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END) + r"\n?", re.S)
 
 
@@ -48,11 +52,16 @@ def themeable(html):
                   lambda m: m.group(1) + colours(m.group(2)) + m.group(3), html)
 
 
+def clip_name(text):
+    return hashlib.sha1(" ".join(text.split()).encode()).hexdigest()[:16]
+
+
 def inject(html, texts, audio_dir="audio"):
     js = (WEB / "player.js").read_text().replace("__VK_STEPS__", json.dumps(texts)) \
-        .replace("__VK_AUDIO_DIR__", audio_dir)
+        .replace("__VK_AUDIO_DIR__", audio_dir).replace("__VK_FROM__", CLIPS) \
+        .replace("__VK_CLIPS__", json.dumps([clip_name(t) for t in texts]))
     ux = (WEB / "ux.js").read_text()
-    block = "%s\n<script>\n%s</script>\n<script>\n%s</script>\n%s\n" % (BEGIN, js, ux, END)
+    block = "%s\n%s\n<script>\n%s</script>\n<script>\n%s</script>\n%s\n" % (BEGIN, AMY, js, ux, END)
     html = themeable(BLOCK.sub("", html))
     if audio_dir != "audio":
         # A page that plays its own clips names "audio/step-N.m4a"; a version's

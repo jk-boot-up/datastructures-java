@@ -1,5 +1,5 @@
 /* Audio and themes for the pages whose steps depend on what the viewer types, so that no clip can
-   be recorded in advance. The browser's own voice reads the note of each step. Added by
+   be recorded in advance. Amy (amy.js) or a voice of the computer reads the note of each step. Added by
    tools/animkit/animkit.sh controls, which never changes the page's own code:
      - an Audio on/off switch; Play waits until a step has been read;
      - a Light / Medium / Dark switch. Both are remembered. */
@@ -41,6 +41,7 @@
       "#lv-top{display:flex;gap:7px;flex-wrap:wrap}",
       "#lv-top button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink);",
       "  border-radius:999px;padding:6px 12px;font-size:12.8px;min-height:32px}",
+      "#lv-top select{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:6px 10px;font-size:12.8px;max-width:11em}",
       "#lv-top button[aria-pressed=true]{background:#6d28d9;border-color:#6d28d9;color:#fff}",
       "#lv-top button:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}",
       name === "light" ? ".box.active{stroke:#a15c07}" : ""
@@ -64,7 +65,7 @@
   }
 
   // ---------- audio ----------
-  var note = document.getElementById("note"), synth = window.speechSynthesis;
+  var note = document.getElementById("note"), amy = window.amySpeech || null, synth = amy || window.speechSynthesis;
   if (note && !document.getElementById("btnAudio")) {      // one page has a switch of its own
     var on = kept("vk-narration") !== "off", spoken = null;
     var audio = button("");
@@ -83,10 +84,8 @@
       hush();
       var active = !navigator.userActivation || navigator.userActivation.hasBeenActive;
       if (!on || !synth || !active || !words()) return;
-      var u = new SpeechSynthesisUtterance(words());
-      var voices = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
-      u.voice = voices.filter(function (v) { return /samantha|female|zira|jenny|aria/i.test(v.name); })[0] || voices[0] || null;
-      u.lang = "en-US"; u.rate = 0.9;
+      var u = amy ? { text: words(), voice: amy.chosen(), rate: 1 } : new SpeechSynthesisUtterance(words());
+      if (!amy) { u.lang = "en-US"; u.rate = 0.9; }
       u.onend = u.onerror = function () { if (spoken === u) spoken = null; };
       spoken = u;
       synth.speak(u);
@@ -97,6 +96,21 @@
       if (on) speak(); else hush();
       label();
     });
+    if (amy) {
+      var list = document.createElement("select");
+      list.id = "vk-voice";
+      list.setAttribute("aria-label", "Voice of the narration");
+      list.title = "Voice of the narration";
+      top.appendChild(list);
+      var fill = function () {
+        var chosen = amy.chosen();
+        list.textContent = "";
+        amy.getVoices().forEach(function (v) { list.appendChild(new Option(v.name, v.name, false, !!chosen && v.name === chosen.name)); });
+      };
+      list.addEventListener("change", function () { var talking = !!spoken; amy.choose(amy.getVoices().filter(function (v) { return v.name === list.value; })[0]); if (talking) speak(); });
+      amy.onvoiceschanged = fill;
+      fill();
+    }
     // The page plays by a timer. A tick waits while a step is still being read.
     var realInterval = window.setInterval;
     window.setInterval = function (fn, ms) {

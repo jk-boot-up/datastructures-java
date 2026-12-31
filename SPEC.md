@@ -46,6 +46,9 @@ calls go, and what happens when the call stack is full.
 ## 6. Animations
 
 - Every project has a narrated animation, `docs/animation.html`, that draws the real structure step by step.
+- **Amy speaks every narration, unless the listener chooses another voice** from the list on the page. The recordings are not in this repository:
+  the website plays them from `datastructures-voices`, which is shared with the other two languages. After a narration changed, run
+  `tools/animkit/animkit.sh voices ../datastructures-voices` and push that repository. A text without a recording is read by Amy inside the browser.
 - **Every** animation has a switch that turns the audio on and off.
 - Every animation has at least the themes light, medium and dark.
 - The narration tells the same connected story as the demo, and the output it shows is what the demo really prints.

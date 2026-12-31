@@ -341,17 +341,20 @@ playBtn.addEventListener("click", () => { if (timer) stopPlay(); else startPlay(
 render();
 </script>
 <!-- videokit:narration -->
+<script src="https://jk-boot-up.github.io/voice/amy.js"></script>
 <script>
 /* videokit narration player: an Audio on/off switch and a play/pause
    button for the current step. It watches the page's own narration text,
-   works out which step is showing, and plays audio/step-N.m4a beside the
-   page (rendered by tools/videokit; not embedded, so the page stays small).
-   The clips are not in git, so where one is missing the browser's own voice
-   reads the step instead.
+   works out which step is showing, and plays the recording of Amy: on a website
+   from the shared voices site, on your own computer from audio/step-N.m4a
+   beside the page. Without a recording she reads the step inside the browser
+   (amy.js, loaded before this script). The list beside the switch also has the
+   computer's own voices.
    If the page already plays its own clips, only the pause button is added. */
 (function () {
   "use strict";
   var STEPS = ["A quadtree is a way to store things that have a place on a map, so that everything near one spot can be found quickly. Quad means four, and you will soon see why. Here is a park with ten trees. Each tree has a name, and two numbers: how far it is to the right, and how far it is up.", "A visitor opens the map on a phone. The screen shows only a part of the park, and the phone must find the trees on that part. It could go through a list of all trees, and check each one. With ten trees that is fine. But a big park has thousands, and the list would be checked again each time the visitor moves the map.", "So let us sort the trees by where they stand. We begin with one square, which is the whole park. A square has room for four trees. Oak, Ash, Elm and Fir fit in, and nothing else is needed yet.", "Now Yew is planted, and the square is full. So the square is split into four quarters, and each tree moves to the quarter where it stands. That is the four in the name. Oak and Yew stand close together, so they share the quarter at the bottom left, the south-west.", "Five more trees come. Most quarters still have room. But the south-west gets its fifth tree, so it is split in the same way, into four smaller quarters. The rest of the map stays as it is. Small squares appear only where many trees stand together, and an empty meadow stays one big square.", "This is how the computer keeps it. The whole park is at the top. Below it are its four quarters, and below the crowded quarter are four more. Each square also keeps a number: how many trees it has in total. The squares form a tree, and that is why this is called a quadtree.", "When the visitor zooms out, the names would not fit on the screen. So the phone shows one number for each quarter: six, one, one and two. The squares already know these numbers, so the phone does not look at a single tree.", "Now the visitor zooms in, on the part in amber. The phone starts with the whole park, and opens only squares that touch the screen. The two quarters at the top do not touch it, so they are left out at once. The small crowded corner does not touch it either, so its four trees are never looked at. Five squares are opened, and Pine and Beech are found.", "How is this written? With a loop, and a pile of squares that still have to be opened. The loop takes the top square from the pile. If it does not touch the screen, it is thrown away. If it is split, its four quarters go on the pile. If it is not split, its few trees are checked. When the pile is empty, the search is done.", "Pine and Lime are cut down. Now the south-west has only four trees left, and four fit in one square. So the small quarters are taken away, and their trees move back together. The map is always as simple as the trees allow.", "How fast is it? The demo plants one thousand trees all over a big map. To find one of them by its place, only five or six squares are opened, and never more than seven. Each step down leaves three quarters of the map behind. So the average time grows with the logarithm of the number of trees: four times as many trees need only about one more step. In the best case, a tree stands almost alone in a big square, and the time does not grow at all.", "To find all trees on a small screen, about twenty squares are opened, out of more than seven hundred. If only their number is wanted, it is a little less, because a square that is wholly on the screen answers without being opened. In the worst case the screen shows the whole park, and then of course every tree must be listed.", "The bad day comes when trees stand very close together on a very large map. Here are five trees side by side in one corner. The map is halved, and all five are still in the same quarter. It is halved again, and again. It takes nineteen squares to reach a tree, although there are only five trees. So the worst time does not depend on the number of trees, but on how often the side of the map can be halved.", "And the memory? With trees all over the map, the number of squares grows with the number of trees. When trees stand in tight groups, there are more rows of squares, and so more memory. The pile of waiting squares is small, because there are never more than thirty rows. To sum up: a quadtree cuts a map into quarters, but only where it is crowded, and a search leaves out every square that it does not touch. Maps, games and drawing programs all use this idea. Thanks for watching."];
+  var CLIPS = ["f1f1f44a931ea19c", "2a25ccb3de7c3a44", "56ed9b9148d39265", "6b4947fd71ba92ed", "d563512135bec20e", "29206bc5b40a46c6", "6178cb6a8ffb8553", "b9a4b4f1357c222a", "6b81165e285eeee7", "4935948e3c99921f", "562bc83aaff27701", "70d343da7d53d847", "092fed7dc31c072b", "2ebd85bc24b33952"], FROM = "https://jk-boot-up.github.io/datastructures-voices/amy/";
   var norm = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
   var box = document.getElementById("narration") || document.querySelector(".narration");
   if (!box || !STEPS.length) return;
@@ -359,7 +362,9 @@ render();
   var pageOwnsAudio = !!document.getElementById("audio");
   var current = null, step = -1, on = true;
   try { on = localStorage.getItem("vk-narration") !== "off"; } catch (e) {}
-  var synth = window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var amy = window.amySpeech || null, synth = amy || window.speechSynthesis || null, spoken = null, readUntil = 0;
+  var atHome = !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (amy) amy.lazy = true;
 
   // Remember whichever clip the page (or this script) last started.
   var realPlay = HTMLMediaElement.prototype.play;
@@ -392,6 +397,31 @@ render();
   }
   var narrBtn = pageOwnsAudio ? null : button("vk-narration", "");
   var stepBtn = button("vk-step-audio", "");
+  var list = null;
+  if (amy && !pageOwnsAudio) {
+    list = document.createElement("select");
+    list.id = "vk-voice";
+    list.setAttribute("aria-label", "Voice of the narration");
+    list.title = "Voice of the narration";
+    list.style.cssText = "font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:5px 8px;max-width:11em";
+    bar.appendChild(list);
+    var voices = function () {
+      var chosen = amy.chosen();
+      list.textContent = "";
+      amy.getVoices().forEach(function (v) {
+        var o = new Option(v.name, v.name, false, v === chosen || !!chosen && v.name === chosen.name);
+        o.style.color = "#0f172a"; o.style.background = "#fff";
+        list.appendChild(o);
+      });
+      if (step >= 0) amy.prepare(norm(STEPS[step]), 1);
+    };
+    list.addEventListener("change", function () {
+      var talking = !!spoken || !!(current && !current.ended && !current.paused);
+      amy.choose(amy.getVoices().filter(function (v) { return v.name === list.value; })[0]);
+      if (talking) { stop(); play(step); }
+    });
+    amy.onvoiceschanged = voices;
+  }
   var note = document.createElement("span");
   note.id = "vk-note";
   note.style.cssText = "color:#94a3b8;font-size:.8rem;margin-left:8px";
@@ -411,31 +441,36 @@ render();
     if (spoken) { spoken = null; synth.cancel(); }
     label();
   }
-  // The browser's own voice, for a page whose clips are not there.
+  // Amy or a voice of the computer, for a page whose clips are not there.
   function speak(i) {
-    if (!synth || !window.SpeechSynthesisUtterance) {
+    if (!synth) {
       note.textContent = "Narration audio not found, and this browser has no voice of its own.";
       return;
     }
-    var u = new SpeechSynthesisUtterance(norm(STEPS[i]));
-    var voices = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
-    u.voice = voices.filter(function (v) { return /samantha|female|zira|jenny|aria/i.test(v.name); })[0] || voices[0] || null;
-    u.lang = "en-US"; u.rate = 0.85;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {      // no sound before the first click
+      note.textContent = "Click Play step to hear this step.";
+      return;
+    }
+    var u = amy ? { text: norm(STEPS[i]), voice: amy.chosen(), rate: 1 } : new SpeechSynthesisUtterance(norm(STEPS[i]));
+    if (amy) u.onstart = function () { if (i + 1 < STEPS.length) amy.prepare(norm(STEPS[i + 1]), 1); };
+    else { u.lang = "en-US"; u.rate = 0.85; }
     u.onend = u.onerror = function () { if (spoken === u) { spoken = null; label(); } };
     spoken = u;
     note.textContent = "";
     synth.cancel(); synth.resume(); synth.speak(u);
     label();
   }
-  function play(i) {
+  function play(i, again) {
     if (i < 0) return;
-    var a = new Audio("audio/step-" + (i + 1) + ".m4a");
+    if (amy && !(amy.chosen() || {}).amy) return speak(i);                   // the recordings are Amy's
+    var own = "audio/step-" + (i + 1) + ".m4a", web = FROM + CLIPS[i] + ".m4a";
+    var a = new Audio(atHome === !again ? own : web);
     a.play().then(function () { note.textContent = ""; }, function (e) {
       if (current !== a) return;                 // stopped, or another step by now
       if (e && e.name === "NotAllowedError") {
         note.textContent = "Click Play step to hear this step.";
         current = null;
-      } else { current = null; speak(i); }
+      } else { current = null; if (again) speak(i); else play(i, true); }
       label();
     });
   }
@@ -489,6 +524,7 @@ render();
   new MutationObserver(changed).observe(box, { childList: true, subtree: true, characterData: true });
   window.addEventListener("pagehide", stop);
   changed();
+  if (list) voices();
   label();
 })();
 </script>
