@@ -378,6 +378,7 @@ render();
 </script>
 <!-- videokit:narration -->
 <script src="https://jk-boot-up.github.io/voice/amy.js"></script>
+<script src="https://jk-boot-up.github.io/player/player.js"></script>
 <script>
 /* videokit narration player: an Audio on/off switch and a play/pause
    button for the current step. It watches the page's own narration text,
@@ -840,19 +841,22 @@ render();
   }, true);
 
   // ---------- keyboard ----------
-  document.addEventListener("keydown", function (e) {
+  // Before the page's own keys, or one press would count twice.
+  window.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     var k = e.key;
+    if (t && t.closest && t.closest("#pl") && (k === " " || k === "Enter")) return;      // a button of the player
+    if (/^(Arrow(Right|Left)| |[rRnNpP1-9]|Home)$/.test(k)) e.stopImmediatePropagation();
     if (k === "ArrowRight") { e.preventDefault(); if (card) { hidePredict(); passOnce = true; } nextBtn.click(); }
     else if (k === "ArrowLeft") { e.preventDefault(); hidePredict(); jump(current() - 1); }
-    else if (k === " " && playBtn && !(t && t.tagName === "BUTTON")) { e.preventDefault(); playBtn.click(); }
+    else if (k === " " && playBtn && !(t && t.tagName === "BUTTON")) { e.preventDefault(); (document.getElementById("pl-play") || playBtn).click(); }
     else if (k === "r" || k === "R" || k === "Home") { hidePredict(); resetBtn.click(); }
     else if (k === "n" || k === "N") { var nb = document.getElementById("vk-narration") || document.getElementById("audio"); if (nb) nb.click(); }
     else if (k === "p" || k === "P") setPredict(!predict);
     else if (/^[1-9]$/.test(k) && +k <= N) { hidePredict(); jump(+k - 1); }
-  });
+  }, true);
 
   // ---------- show what changed ----------
   var stage = document.querySelector(".stage") || document.body;

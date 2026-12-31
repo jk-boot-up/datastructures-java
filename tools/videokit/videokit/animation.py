@@ -23,7 +23,8 @@ from . import audio, narrate, tts
 WEB = Path(__file__).parent / "web"
 BEGIN, END = "<!-- videokit:narration -->", "<!-- /videokit:narration -->"
 # Amy, the course voice, for pages without clips: window.amySpeech, shared by all the websites.
-AMY = '<script src="https://jk-boot-up.github.io/voice/amy.js"></script>'
+AMY = '<script src="https://jk-boot-up.github.io/voice/amy.js"></script>\n'\
+    '<script src="https://jk-boot-up.github.io/player/player.js"></script>'      # and the player bar, shared as well
 # Her recordings, one for each text, so that the courses in Java, C++ and C share them.
 CLIPS = "https://jk-boot-up.github.io/datastructures-voices/amy/"
 BLOCK = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END) + r"\n?", re.S)

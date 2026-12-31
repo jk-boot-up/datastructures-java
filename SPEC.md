@@ -49,6 +49,8 @@ calls go, and what happens when the call stack is full.
 - **Amy speaks every narration, unless the listener chooses another voice** from the list on the page. The recordings are not in this repository:
   the website plays them from `datastructures-voices`, which is shared with the other two languages. After a narration changed, run
   `tools/animkit/animkit.sh voices ../datastructures-voices` and push that repository. A text without a recording is read by Amy inside the browser.
+- **One player bar, the same on all websites** (`https://jk-boot-up.github.io/player/player.js`), stays at the bottom: Back, Play, Next, a line to move along, the list of steps and the sound.
+  Everything else is in its Settings. The page keeps its own buttons for when it is opened without the internet.
 - **Every** animation has a switch that turns the audio on and off.
 - Every animation has at least the themes light, medium and dark.
 - The narration tells the same connected story as the demo, and the output it shows is what the demo really prints.

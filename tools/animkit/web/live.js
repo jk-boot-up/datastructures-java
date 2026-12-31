@@ -66,7 +66,9 @@
 
   // ---------- audio ----------
   var note = document.getElementById("note"), amy = window.amySpeech || null, synth = amy || window.speechSynthesis;
-  if (note && !document.getElementById("btnAudio")) {      // one page has a switch of its own
+  var older = document.getElementById("btnAudio");          // one page has a switch of its own: this one takes its place
+  if (older) older.style.display = "none";
+  if (note) {
     var on = kept("vk-narration") !== "off", spoken = null;
     var audio = button("");
     audio.id = "vk-narration";

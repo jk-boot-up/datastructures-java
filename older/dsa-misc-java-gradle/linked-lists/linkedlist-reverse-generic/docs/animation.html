@@ -991,6 +991,7 @@ fromHash();
 </script>
 <!-- videokit:narration -->
 <script src="https://jk-boot-up.github.io/voice/amy.js"></script>
+<script src="https://jk-boot-up.github.io/player/player.js"></script>
 <script>
 /* Audio and themes for the pages whose steps depend on what the viewer types, so that no clip can
    be recorded in advance. Amy (amy.js) or a voice of the computer reads the note of each step. Added by
@@ -1060,7 +1061,9 @@ fromHash();
 
   // ---------- audio ----------
   var note = document.getElementById("note"), amy = window.amySpeech || null, synth = amy || window.speechSynthesis;
-  if (note && !document.getElementById("btnAudio")) {      // one page has a switch of its own
+  var older = document.getElementById("btnAudio");          // one page has a switch of its own: this one takes its place
+  if (older) older.style.display = "none";
+  if (note) {
     var on = kept("vk-narration") !== "off", spoken = null;
     var audio = button("");
     audio.id = "vk-narration";
