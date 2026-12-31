@@ -6,7 +6,7 @@ Working notes for continuing the course across sessions. The plan and every stan
 ## How to build
 
 ```bash
-cd /Users/jk/gitbase/datastructures/dsa-gradle-java
+cd /Users/jk/gitbase/datastructures-java
 tools/dskit/dskit.sh next                 # the next catalogue entry with no project yet
 tools/dskit/dskit.sh scaffold <slug> <package> <MainClass>
 tools/dskit/dskit.sh build <slug>         # docs, tests, thumbnail, video, animation, index
@@ -42,10 +42,10 @@ Folders are `<category>/<number>-<slug>-v<version>`: v1 loops, v2 recursive, v3 
 | --- | --- |
 | static-array-v1 | rebuilt: one connected story, best/average/worst cases; waiting for the user's review |
 | the other arrays and linked lists that have documents | documents, animations and videos tell one connected story |
-| everything else | code, tests, narrated animation and documents are ready, in the Java, C++ and C courses together: [index.md](index.md) shows what each project has. The documents (README.md, the explained story and its pictures) are made by `tools/animkit/animkit.sh guides <slug>` at the top of the repository. For a video, first write a `ds.toml` from `tools/dskit/dskit/ds_template.toml` |
+| everything else | code, tests, narrated animation and documents are ready: [index.md](index.md) shows what each project has. The documents (README.md, the explained story and its pictures) are made by `tools/animkit/animkit.sh guides <slug>`. For a video, first write a `ds.toml` from `tools/dskit/dskit/ds_template.toml` |
 
 Every project also has a narrated animation, `docs/animation.html`, with an audio switch and light, medium and dark
-themes. They are made for all three courses at once by `tools/animkit` at the top of the repository:
+themes. They are made by `tools/animkit`:
 `tools/animkit/animkit.sh build <slug>` writes the pages and the voice, `pages` only the pages, and `check` looks at
 every page. The words and pictures of a structure are in `tools/animkit/stories/<slug>.py`. The voice clips are not committed;
 `build` makes them again.

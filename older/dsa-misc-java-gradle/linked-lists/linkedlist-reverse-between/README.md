@@ -33,7 +33,7 @@ comfortable with Java. Nothing is skipped.
 | --- | --- |
 | Check I am ready | read [`PREREQUISITES.md`](PREREQUISITES.md) |
 | **Read the problem first** | [`PROBLEM.md`](PROBLEM.md) — statement, examples, hints |
-| Watch the explainer | [`video/linkedlist-reverse-between-explained.mp4`](video/) — narrated, about 19 and a half minutes |
+| Watch the explainer | `video/linkedlist-reverse-between-explained.mp4` — narrated, about 19 and a half minutes |
 | See it run | `./gradlew run` |
 | Run the tests | `./gradlew test` |
 | Watch the animation | open [`docs/animation.html`](docs/animation.html) in a browser |
@@ -416,7 +416,7 @@ You can deep-link to a single moment as `animation.html#<operation>:<step>`:
 
 ### 4.10 Prefer to be talked through it? Watch the video
 
-[`video/linkedlist-reverse-between-explained.mp4`](video/) is a narrated
+`video/linkedlist-reverse-between-explained.mp4` is a narrated
 walkthrough of this whole page, about nineteen and a half minutes long. It opens with a
 plain-language introduction to linked lists and to the problem, so it works
 even if you have never met either before, and it finishes with a guided tour of

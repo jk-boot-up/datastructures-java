@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="java">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data structures in Java, C++ and C, told as stories</title>
-<meta name="description" content="__COUNT__ data structures, each as one real-world story that you can watch and listen to, with the code in Java, C++ and C.">
+<title>Data structures in __LANGUAGE__, told as stories</title>
+<meta name="description" content="__COUNT__ data structures, each as one real-world story that you can watch and listen to, with the code in __LANGUAGE__.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
 <style>
   :root { color-scheme: dark; --bg:#0f172a; --deep:#020617; --card:#1e293b; --line:#475569; --text:#e2e8f0; --soft:#a3b1c6; --accent:#a78bfa; --button:#7c3aed; }
@@ -37,9 +37,7 @@
   .card h3 { margin:0 0 4px; font-size:1.05rem; }
   .card p { margin:0 0 8px; font-size:.92rem; }
   .card .scene { color:var(--soft); font-style:italic; }
-  .pick { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 12px; }
-  .forms { display:none; list-style:none; margin:auto 0 0; padding:0; font-size:.9rem; }
-  [data-lang=java] .forms.java, [data-lang=cpp] .forms.cpp, [data-lang=c] .forms.c { display:block; }
+  .forms { list-style:none; margin:auto 0 0; padding:0; font-size:.9rem; }
   .forms li { display:flex; gap:12px; align-items:center; padding:6px 0; border-top:1px solid var(--line); }
   .forms span { flex:1; }
   .go { background:var(--button); color:#fff; text-decoration:none; border-radius:8px; padding:6px 11px; white-space:nowrap; }
@@ -51,8 +49,8 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>Data structures in Java, C++ and C, told as stories</h1>
-      <p class="sub">__COUNT__ data structures, from the array to the quadtree. Each one follows a single example from the real world, is written by hand in all three languages, and has narrated animations that draw it step by step: __WATCH__ in all. <a href="__GITHUB__">All the code is on GitHub</a>.</p>
+      <h1>Data structures in __LANGUAGE__, told as stories</h1>
+      <p class="sub">__COUNT__ data structures, from the array to the quadtree. Each one follows a single example from the real world, is written by hand, and has narrated animations that draw it step by step: __WATCH__ in all. <a href="__GITHUB__" target="_blank" rel="noopener">All the code is on GitHub</a>. The same course is there in __OTHERS__.</p>
     </div>
     <span id="theme" class="switch" role="group" aria-label="Colours"><button data-theme="light">Light</button><button data-theme="medium">Medium</button><button data-theme="dark">Dark</button></span>
   </header>
@@ -61,7 +59,6 @@
   <details open><summary>New to data structures?</summary>__LEARN__</details>
 
   <h2>All data structures</h2>
-  <div class="pick"><span class="sub">Show the projects in</span> <span id="lang" class="switch" role="group" aria-label="Language">__LANGUAGES__</span></div>
   <label for="find" class="sub">Find a structure, or an idea such as "queue" or "sorted"</label>
   <input id="find" type="search" autocomplete="off">
   <nav class="chips" aria-label="Categories">__CHIPS__</nav>
@@ -81,15 +78,6 @@
   try { saved = localStorage.getItem("story-theme"); } catch (e) {}
   theme(saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
   document.querySelectorAll("#theme button").forEach(function (b) { b.onclick = function () { theme(b.dataset.theme); }; });
-  function language(name) {
-    root.setAttribute("data-lang", name);
-    try { localStorage.setItem("story-language", name); } catch (e) {}
-    document.querySelectorAll("#lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === name)); });
-  }
-  var chosen = null;
-  try { chosen = localStorage.getItem("story-language"); } catch (e) {}
-  language(["java", "cpp", "c"].indexOf(chosen) >= 0 ? chosen : "java");
-  document.querySelectorAll("#lang button").forEach(function (b) { b.onclick = function () { language(b.dataset.lang); }; });
   var find = document.getElementById("find");
   find.oninput = function () {
     var words = find.value.toLowerCase().split(/\s+/).filter(Boolean), any = false;

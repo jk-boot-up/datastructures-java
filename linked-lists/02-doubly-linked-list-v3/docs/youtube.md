@@ -39,7 +39,7 @@ CHAPTERS
 05:43 Thanks for Watching
 
 SOURCE CODE, WRITTEN NOTES AND AN INTERACTIVE ANIMATION
-https://github.com/jk-boot-up/datastructures/tree/main/dsa-gradle-java/linked-lists/02-doubly-linked-list-v3
+https://github.com/jk-boot-up/datastructures-java/tree/main/linked-lists/02-doubly-linked-list-v3
 
 WHAT YOU NEED FIRST
 Java basics: variables, loops, classes and methods. No data-structures knowledge is assumed; START-HERE.md in the repository explains memory, references and counting steps.

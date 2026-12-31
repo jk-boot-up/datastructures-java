@@ -33,7 +33,7 @@ comfortable with Java. Nothing is skipped.
 | --- | --- |
 | Check I am ready | read [`PREREQUISITES.md`](PREREQUISITES.md) |
 | **Read the problem first** | [`PROBLEM.md`](PROBLEM.md) — statement, examples, hints |
-| Watch the 14-minute explainer | [`videos/linkedlist-reverse-between-explained.mp4`](demo-videos/linkedlist-reverse-between-explained.mp4) |
+| Watch the 14-minute explainer | `videos/linkedlist-reverse-between-explained.mp4` (not in the repository: videos are rendered on your own computer) |
 | See it run | `./mvnw compile exec:java` |
 | Run the tests | `./mvnw test` |
 | Watch the animation | open [`docs/animation.html`](docs/animation.html) in a browser |
@@ -410,11 +410,11 @@ You can deep-link to a single moment as `animation.html#<operation>:<step>`:
 
 ### 4.10 Prefer to be talked through it? Watch the video
 
-[`videos/linkedlist-reverse-between-explained.mp4`](demo-videos/linkedlist-reverse-between-explained.mp4)
+`videos/linkedlist-reverse-between-explained.mp4`
 is a narrated, 14-minute walkthrough of this whole page. It opens with a
 plain-language introduction to linked lists and to the problem, so it works even
 if you have never met either before.
-[`linkedlist-reverse-between-explained.txt`](demo-videos/linkedlist-reverse-between-explained.txt)
+`linkedlist-reverse-between-explained.txt`
 holds a ready-made description with chapter timestamps if you want to upload it.
 
 | Chapter | Starts | Covers |

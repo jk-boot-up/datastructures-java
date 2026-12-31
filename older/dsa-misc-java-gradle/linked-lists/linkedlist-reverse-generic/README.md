@@ -16,7 +16,7 @@ comfortable with Java. Nothing is skipped.
 | I want to… | Do this |
 | --- | --- |
 | Check I am ready | read [`PREREQUISITES.md`](PREREQUISITES.md) |
-| Watch the explainer | [`video/linkedlist-reverse-explained.mp4`](video/) — narrated, about twenty minutes |
+| Watch the explainer | `video/linkedlist-reverse-explained.mp4` — narrated, about twenty minutes |
 | See it run | `./gradlew run` |
 | Run the tests | `./gradlew test` |
 | Watch the animation | open [`docs/animation.html`](docs/animation.html) in a browser |
@@ -351,7 +351,7 @@ type. That is generics.
 
 ### 4.7 Prefer to be talked through it? Watch the video
 
-[`video/linkedlist-reverse-explained.mp4`](video/) is a narrated walkthrough of
+`video/linkedlist-reverse-explained.mp4` is a narrated walkthrough of
 the reversal, about twenty minutes long. It opens with a short plain-language
 introduction to linked structures, so it works even if you have never met one
 before, and then stays on `reverse()` for the rest of its length. The full

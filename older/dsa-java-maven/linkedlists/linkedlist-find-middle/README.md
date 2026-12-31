@@ -33,7 +33,7 @@ comfortable with Java. Nothing is skipped.
 | --- | --- |
 | Check I am ready | read [`PREREQUISITES.md`](PREREQUISITES.md) |
 | **Read the problem first** | [`PROBLEM.md`](PROBLEM.md) — statement, examples, hints |
-| Watch the explainer video | [`demo-videos/linkedlist-find-middle-explained.mp4`](demo-videos/linkedlist-find-middle-explained.mp4) |
+| Watch the explainer video | `demo-videos/linkedlist-find-middle-explained.mp4` (not in the repository: videos are rendered on your own computer) |
 | See it run | `./mvnw compile exec:java` |
 | Run the tests | `./mvnw test` |
 | Watch the animation | open [`docs/animation.html`](docs/animation.html) in a browser |
@@ -385,11 +385,11 @@ even-length "second middle" rule instead.
 
 ### 4.10 Prefer to be talked through it? Watch the video
 
-[`demo-videos/linkedlist-find-middle-explained.mp4`](demo-videos/linkedlist-find-middle-explained.mp4)
+`demo-videos/linkedlist-find-middle-explained.mp4`
 is a narrated walkthrough of this whole page. It opens with a plain-language
 introduction to linked lists and to the problem, so it works even if you have
 never met either before.
-[`linkedlist-find-middle-explained.txt`](demo-videos/linkedlist-find-middle-explained.txt)
+`linkedlist-find-middle-explained.txt`
 holds a ready-made description with section timestamps if you want to upload it.
 
 | Starts | Covers |

@@ -16,7 +16,7 @@ comfortable with Java. Nothing is skipped.
 | I want to… | Do this |
 | --- | --- |
 | Check I am ready | read [`PREREQUISITES.md`](PREREQUISITES.md) |
-| Watch the 13-minute explainer | [`demo-videos/linkedlist-reverse-explained.mp4`](demo-videos/linkedlist-reverse-explained.mp4) |
+| Watch the 13-minute explainer | `demo-videos/linkedlist-reverse-explained.mp4` (not in the repository: videos are rendered on your own computer) |
 | See it run | `./mvnw compile exec:java` |
 | Run the tests | `./mvnw test` |
 | Watch the animation | open [`docs/animation.html`](docs/animation.html) in a browser |
@@ -344,11 +344,11 @@ type. That is generics.
 
 ### 4.7 Prefer to be talked through it? Watch the video
 
-[`demo-videos/linkedlist-reverse-explained.mp4`](demo-videos/linkedlist-reverse-explained.mp4)
+`demo-videos/linkedlist-reverse-explained.mp4`
 is a narrated, 13-minute walkthrough of this page and the animation. It opens
 with a plain-language introduction to the linked list data structure itself, so
 it works even if you have never met one before.
-[`linkedlist-reverse-explained.txt`](demo-videos/linkedlist-reverse-explained.txt) holds
+`linkedlist-reverse-explained.txt` holds
 a ready-made description with chapter timestamps if you want to upload it.
 
 | Chapter | Starts | Covers |

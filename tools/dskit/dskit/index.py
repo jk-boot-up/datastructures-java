@@ -1,11 +1,11 @@
-"""index.md and index.html at dsa-gradle-java/: the course's progress, category by category.
+"""index.md at the top: the course's progress, category by category.
 
 A project is **done** when it has its code, its README.md and its docs/animation.html; **in progress**
 when only its code is ready; **planned** otherwise. docs/youtube.md is written only after a video has been
 built, so it says which projects also have a video.
 """
 
-from . import catalogue, mdhtml
+from . import catalogue
 from .generate import ROOT
 
 
@@ -57,5 +57,4 @@ def build():
             badge = {"done": "✅ done", "in progress": "🛠 code ready", "planned": "planned"}[st]
             out.append("| %d | %s | %s | %s | %s |" % (n, label, ex, badge, links))
     (ROOT / "index.md").write_text("\n".join(out) + "\n")
-    mdhtml.page(ROOT / "index.md")
     return done, wip, total

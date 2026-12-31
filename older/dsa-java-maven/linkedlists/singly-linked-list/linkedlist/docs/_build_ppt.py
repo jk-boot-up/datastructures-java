@@ -443,6 +443,6 @@ add_text(s, Inches(0.9), Inches(3.9), Inches(11.5), Inches(0.5),
           "docs/linked-list-reverse-demo.html   ·   docs/LinkedList-Reverse-Diagrams.md",
           size=16, color=ACCENT, font="Consolas")
 
-out_path = "/Users/jk/gitbase/datastructures/dsa-java-maven/linkedlists/singly-linked-list/linkedlist/docs/LinkedList-Reverse-Presentation.pptx"
+out_path = "/Users/jk/gitbase/datastructures-java/older/dsa-java-maven/linkedlists/singly-linked-list/linkedlist/docs/LinkedList-Reverse-Presentation.pptx"
 prs.save(out_path)
 print("Saved:", out_path, "slides:", len(prs.slides._sldIdLst))

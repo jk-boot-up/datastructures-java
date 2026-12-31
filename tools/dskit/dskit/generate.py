@@ -16,7 +16,7 @@ from . import catalogue, diagrams, structure
 JAVA = "25"
 JUNIT = "6.1.3"
 VOICE = "Piper `en_US-amy-medium`, speed 0.8, longer pauses (the `amy-slow` voice)"
-ROOT = Path(__file__).resolve().parents[3]          # dsa-gradle-java/
+ROOT = Path(__file__).resolve().parents[3]          # the repository
 
 
 def load(pdir):
@@ -302,7 +302,7 @@ def readme(d, pdir):
             "| [Cheat sheet](docs/cheat-sheet.md) | the whole structure on one page |",
             "| [Exercises and answers](docs/exercises.md) | practice, easy to harder |",
             "| [Session guide](docs/session.md) | a one-hour lesson |",
-            "| [Specification](docs/spec.md) | what this project must be true of |", ""]
+            ""]
     for name, heading in (("architecture-diagram", "How the pieces fit"),
                           ("class-diagram", "The classes"),
                           ("data-flow-diagram", "How the data moves"),

@@ -268,7 +268,6 @@ The answers are in [docs/exercises.md](docs/exercises.md), below the questions, 
 | [Cheat sheet](docs/cheat-sheet.md) | the whole structure on one page |
 | [Exercises and answers](docs/exercises.md) | practice, easy to harder |
 | [Session guide](docs/session.md) | a one-hour lesson |
-| [Specification](docs/spec.md) | what this project must be true of |
 
 ### How the pieces fit
 

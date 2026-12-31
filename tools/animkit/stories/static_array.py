@@ -6,7 +6,7 @@ from stories.common import OVERFLOW, calls, costs, generic, side
 TITLE = "Static Array"
 SUBTITLE = "A week of temperatures in one block of memory: any day is reached in one step, but the block never grows."
 # This page belongs to a finished project with its own, longer story.
-KEEP = ("dsa-gradle-java/arrays/01-static-array-v1",)
+KEEP = ("arrays/01-static-array-v1",)
 
 WEEK = [21, 23, 19, 25, 24, 22, 20]
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]

@@ -109,34 +109,37 @@ public class LinkedListTest {
 
     @Test
     void reverseBetween() {
-        LinkedList linkedList = new LinkedList();
-        linkedList.append(10);
-        linkedList.append(20);
-        linkedList.append(30);
-        linkedList.append(40);
-        linkedList.append(50);
-        linkedList.append(60);
-        linkedList.append(70);
-        linkedList.printList();
-        linkedList.reverseBetween(0, 6);
-        linkedList.reverseBetween(1, 6);
-        linkedList.reverseBetween(3, 5);
+        assertEquals("[70, 60, 50, 40, 30, 20, 10]", reversedBetween(0, 6));
+        assertEquals("[10, 70, 60, 50, 40, 30, 20]", reversedBetween(1, 6));
+        assertEquals("[10, 20, 30, 60, 50, 40, 70]", reversedBetween(3, 5));
+        assertEquals("[20, 10, 30, 40, 50, 60, 70]", reversedBetween(0, 1));
     }
 
     @Test
-    void reverseBetween2() {
-        LinkedList linkedList = new LinkedList();
-        linkedList.append(10);
-        linkedList.append(20);
-        linkedList.append(30);
-        linkedList.append(40);
-        linkedList.append(50);
-        linkedList.append(60);
-        linkedList.append(70);
-        linkedList.printList();
-        linkedList.reverseBetween(0, 6);
-        linkedList.reverseBetween(1, 6);
-        linkedList.reverseBetween(3, 5);
+    void reverseBetweenIgnoresAnInvalidRange() {
+        String same = "[10, 20, 30, 40, 50, 60, 70]";
+        assertEquals(same, reversedBetween(3, 3));
+        assertEquals(same, reversedBetween(5, 2));
+        assertEquals(same, reversedBetween(-1, 2));
+        assertEquals(same, reversedBetween(2, 7));
+        new LinkedList().reverseBetween(0, 1);
+    }
+
+    /** The list 10, 20 ... 70 after reversing one range. A value is appended and removed again, to check the tail. */
+    private static String reversedBetween(int start, int end) {
+        LinkedList list = new LinkedList();
+        for (int i = 1; i <= 7; i++) {
+            list.append(10 * i);
+        }
+        list.reverseBetween(start, end);
+        list.append(99);
+        assertEquals(99, list.removeLast());
+        assertEquals(7, list.size());
+        java.util.List<Integer> values = new java.util.ArrayList<>();
+        for (int i = 0; i < list.size(); i++) {
+            values.add(list.get(i));
+        }
+        return values.toString();
     }
 
     @Test

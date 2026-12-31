@@ -696,7 +696,7 @@ through several times.
 
 ## 9. Prefer to be talked through it? Watch the video
 
-[`videos/singly-linked-list-explained.mp4`](videos/singly-linked-list-explained.mp4)
+`videos/singly-linked-list-explained.mp4`
 is a narrated walkthrough of this project, built from the same animation. It
 assumes no prior knowledge: it opens with what a linked list *is* and how it
 differs from an array, then works through the operations, the two-pointer

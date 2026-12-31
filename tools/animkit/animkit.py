@@ -1,4 +1,4 @@
-"""Builds docs/animation.html for one structure in Java, C++ and C from one story.
+"""Builds docs/animation.html for one structure from its story.
 
 A story is stories/<slug>.py with TITLE, SUBTITLE and story(v). v says which project the page is for:
 
@@ -25,7 +25,7 @@ from dskit import catalogue, structure
 from videokit import animation, audio, config, narrate, tts
 
 ROOT = Path(__file__).resolve().parents[2]
-LANGS = {"java": ("dsa-gradle-java", "Java"), "cpp": ("dsa-c-plus-plus", "C++"), "c": ("dsa-c", "C")}
+LANGS = {"java": (".", "Java")}      # the stories can also tell the other two languages
 TEMPLATE = Path(structure.__file__).with_name("anim_template.html")
 CLIPS = Path(os.environ["VIDEOKIT_HOME"]) / "animkit"
 # The course voice, as in every project's videokit.toml: female, slow, with long pauses.
@@ -73,7 +73,7 @@ def console(s, sections, where):
 
 
 def projects(slug):
-    """(folder, v) of every finished project of a structure, in all three languages."""
+    """(folder, v) of every finished project of a structure."""
     for lang, (course, language) in LANGS.items():
         base = ROOT / course
         for pdir in sorted(base.glob("*/[0-9][0-9]-*")):
@@ -139,7 +139,7 @@ def build(slug, voiced):
 
 
 # Pages of the older courses, whose steps depend on what the viewer types.
-LIVE = ("dsa-misc-java-gradle/*/*/docs/animation.html", "dsa-java-maven/*/*/docs/animation.html")
+LIVE = ("older/dsa-misc-java-gradle/*/*/docs/animation.html", "older/dsa-java-maven/*/*/docs/animation.html")
 
 
 def controls():
@@ -161,7 +161,7 @@ def controls():
 
 def check():
     """Every animation page of the repository must have the audio switch and the three themes."""
-    pages = [p for p in sorted(ROOT.glob("dsa-*/*/*/docs/animation.html"))]
+    pages = [p for pattern in ("*/[0-9][0-9]-*/docs/animation.html",) + LIVE for p in sorted(ROOT.glob(pattern))]
     bad = [p for p in pages for t in [p.read_text()]
            if not ("Audio: off" in t and "☀ Light" in t and "◐ Medium" in t and "☾ Dark" in t and animation.BEGIN in t)]
     for p in bad:

@@ -6,9 +6,9 @@
     dskit.sh docs  <slug>         README, docs/*.md, pictures, diagrams, animation.html, scenes.py
     dskit.sh build <slug>         docs, then ./gradlew test run, thumbnail, HTML twins, video +
                                   audio + animation narration, YouTube doc, spec, and the index
-    dskit.sh index                regenerate index.md / index.html
+    dskit.sh index                regenerate index.md
     dskit.sh next                 the next catalogue entry whose video is not built yet
-    dskit.sh html                 PLAN, START-HERE and index as HTML
+    dskit.sh html                 PLAN, START-HERE and PROGRESS as HTML
     dskit.sh html-all [path]      every .md under the course (or under path) as themed HTML
 
 Output is one line per step; full tool output goes to <project>/build/dskit.log.
@@ -200,7 +200,7 @@ def main(argv):
     elif cmd == "html":
         from . import start_here
         print("start-here pictures: %d" % start_here.draw())
-        for name in ("PLAN.md", "START-HERE.md", "index.md"):
+        for name in ("PLAN.md", "START-HERE.md", "PROGRESS.md"):
             if (ROOT / name).exists():
                 print(mdhtml.page(ROOT / name))
     else:

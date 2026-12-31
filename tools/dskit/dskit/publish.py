@@ -13,7 +13,7 @@ from pathlib import Path
 from . import generate, mdhtml
 
 ROOT = generate.ROOT
-REPO_URL = "https://github.com/jk-boot-up/datastructures"
+REPO_URL = "https://github.com/jk-boot-up/datastructures-java"
 COMMON_TAGS = ["data structures", "java data structures", "java", "algorithms",
                "computer science", "programming tutorial", "beginner", "big o"]
 
@@ -90,7 +90,7 @@ def youtube(slug):
     tags = ", ".join(p["youtube_tags"] + COMMON_TAGS)
     chaps = chapters(pdir)
     desc = " ".join(p["youtube_description"].split())
-    rel = pdir.relative_to(ROOT.parent)
+    rel = pdir.relative_to(ROOT)
     t = runtime(pdir)
     out = ["# YouTube — %s" % p["title"], "",
            "Everything needed to publish `video/%s-explained.mp4`. Copy the fields straight out of this file." % slug, "",

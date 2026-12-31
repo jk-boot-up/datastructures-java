@@ -15,7 +15,7 @@ each artefact**.
 
 A from-scratch, **generic singly linked list** (`SinglyLinkedList<T>`) built as
 a teaching project: Java 21, Gradle (Kotlin DSL), JUnit 5, Lombok. Unlike its
-siblings in `dsa-misc-java-gradle/linked-lists/`, which each focus on one interview
+siblings in `older/dsa-misc-java-gradle/linked-lists/`, which each focus on one interview
 problem (`linkedlist-find-middle`, `linkedlist-reverse-generic`,
 `linkedlist-reverse-between`), this project is about the **data structure as a
 whole**: every standard operation, each one documented, diagrammed, animated
@@ -48,8 +48,8 @@ definition of "done":
 6. This session document.
 
 Style reference for all of the above:
-`dsa-java-maven/linkedlists/linkedlist-reverse-generic` (Maven twin) and
-`dsa-misc-java-gradle/linked-lists/linkedlist-find-middle` (Gradle twin — same
+`older/dsa-java-maven/linkedlists/linkedlist-reverse-generic` (Maven twin) and
+`older/dsa-misc-java-gradle/linked-lists/linkedlist-find-middle` (Gradle twin — same
 build file layout, same package `org.jk.dsa.learning`).
 
 ## 3. Status board
@@ -93,7 +93,7 @@ changing them, not outstanding work.
 ## 5. How to rebuild each artefact
 
 ```bash
-cd dsa-misc-java-gradle/linked-lists/singly-linked-list
+cd older/dsa-misc-java-gradle/linked-lists/singly-linked-list
 
 ./gradlew demo          # run the console demo in Main.java
 ./gradlew test          # run the JUnit 5 suite

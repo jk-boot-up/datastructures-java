@@ -112,6 +112,7 @@ public class LinkedList {
             Node node = head;
             head = null;
             tail = null;
+            length = 0;
             return node;
         }
         Node currentNode = head;
@@ -120,7 +121,9 @@ public class LinkedList {
             preLastNode = currentNode;
             currentNode = currentNode.next;
         }
+        preLastNode.next = null;
         tail = preLastNode;
+        length--;
         return currentNode;
     }
 
@@ -194,38 +197,29 @@ public class LinkedList {
         throw new RuntimeException("No kth element");
     }
 
+    /** Reverses the nodes from index start to index end, both included. Does nothing if they are not a valid range. */
     public void reverseBetween(int start, int end) {
-        if(head == null) {
+        if(start < 0 || start >= end || end >= length) {
             return;
         }
-        if(start >= end || start < 0) {
-            return;
+        Node dummy = new Node();
+        dummy.next = head;
+        Node before = dummy;
+        for(int i = 0; i < start; i++) {
+            before = before.next;
         }
-        Node dummyStart = new Node();
-        dummyStart.next = head;
-        Node p1left = dummyStart;
-        Node p1right = dummyStart;
-        Node p2left = dummyStart;
-        Node p2right = null;
-        Node p3left = null;
-        Node p3right = tail;
-        int currentIndex = -1;
-        Node currentNode = dummyStart;
-        // find p2 left
-        while (currentIndex < start) {
-            p1right = currentNode;
-            p2left = p1right.next;
-            currentNode = currentNode.next;
-            currentIndex++;
+        // the first node of the range ends up last: move each node behind it to the front of the range
+        Node first = before.next;
+        for(int i = start; i < end; i++) {
+            Node moved = first.next;
+            first.next = moved.next;
+            moved.next = before.next;
+            before.next = moved;
         }
-        System.out.println("-----------------------------------------");
-        System.out.println("-----------------------------------------");
-        System.out.println("p1left: " + p1left);
-        System.out.println("p1right: " + p1right);
-        System.out.println("p2left: " + p2left);
-        System.out.println("-----------------------------------------");
-        System.out.println("-----------------------------------------");
-        p1right.next = null;
+        head = dummy.next;
+        if(end == length - 1) {
+            tail = first;
+        }
     }
 
     public void reverse3() {

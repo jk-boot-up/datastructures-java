@@ -211,6 +211,8 @@ def all_pages(root):
     for md in sorted(root.rglob("*.md")):
         if SKIP.intersection(md.relative_to(root).parts):
             continue
+        if md == root / "index.md":         # index.html is the website's front page, made by tools/sitekit
+            continue
         page(md)
         n += 1
     return n

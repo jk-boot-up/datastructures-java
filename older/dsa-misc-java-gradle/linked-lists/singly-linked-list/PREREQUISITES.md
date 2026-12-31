@@ -53,7 +53,7 @@ it during compilation and the editor has not been told.
 ## 2. Verify your setup in three commands
 
 Run these from the project folder,
-`dsa-misc-java-gradle/linked-lists/singly-linked-list`:
+`older/dsa-misc-java-gradle/linked-lists/singly-linked-list`:
 
 ```bash
 # 1. Do I have a JDK 21 or newer?

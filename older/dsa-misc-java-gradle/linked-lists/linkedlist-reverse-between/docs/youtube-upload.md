@@ -67,7 +67,7 @@ Chapters
 18:53 Thanks for Watching
 
 Source code, tests and the animation:
-https://github.com/jk-boot-up/datastructures/tree/main/dsa-misc-java-gradle/linked-lists/linkedlist-reverse-between
+https://github.com/jk-boot-up/datastructures-java/tree/main/older/dsa-misc-java-gradle/linked-lists/linkedlist-reverse-between
 
 The animation is a single HTML file — open docs/animation.html in any browser,
 no install and no server, and step through the reversal yourself.

@@ -76,7 +76,7 @@ Chapters
 24:05 Thanks for Watching
 
 Source code, tests and the animation:
-https://github.com/jk-boot-up/datastructures/tree/main/dsa-misc-java-gradle/linked-lists/singly-linked-list
+https://github.com/jk-boot-up/datastructures-java/tree/main/older/dsa-misc-java-gradle/linked-lists/singly-linked-list
 
 The animation is a single HTML file — open docs/animation.html in any browser,
 no install and no server, and step through every operation yourself.
@@ -152,7 +152,7 @@ Chapters
 31:57 Thanks for Watching
 
 The animation, the Java source and the tests:
-https://github.com/jk-boot-up/datastructures/tree/main/dsa-misc-java-gradle/linked-lists/singly-linked-list
+https://github.com/jk-boot-up/datastructures-java/tree/main/older/dsa-misc-java-gradle/linked-lists/singly-linked-list
 
 #java #datastructures #linkedlist #algorithms #programming
 ```
